@@ -1,0 +1,359 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-plasma-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-plasma-tweaks\n"
+"POT-Creation-Date: 2026-12-13 16:16-0400\n"
+"PO-Revision-Date: 2026-12-13 16:16-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ja <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/local/bin/voidbr-plasma-tweaks:89
+msgid "🌙 Breeze escuro"
+msgstr "🌙 Breeze ダーク"
+
+#: usr/local/bin/voidbr-plasma-tweaks:90
+msgid "☀️ Breeze claro"
+msgstr "☀️ Breeze ライト"
+
+#: usr/local/bin/voidbr-plasma-tweaks:91
+msgid "🌗 Breeze crepúsculo"
+msgstr "🌗 Breeze トワイライト"
+
+#: usr/local/bin/voidbr-plasma-tweaks:93
+msgid "Do esquema de cores"
+msgstr "配色から"
+
+#: usr/local/bin/voidbr-plasma-tweaks:94
+msgid "🟠 Laranja (VoidBR)"
+msgstr "🟠 オレンジ（VoidBR）"
+
+#: usr/local/bin/voidbr-plasma-tweaks:95
+msgid "🔵 Azul"
+msgstr "🔵 青"
+
+#: usr/local/bin/voidbr-plasma-tweaks:96
+msgid "🟢 Verde"
+msgstr "🟢 緑"
+
+#: usr/local/bin/voidbr-plasma-tweaks:97
+msgid "🟣 Roxo"
+msgstr "🟣 紫"
+
+#: usr/local/bin/voidbr-plasma-tweaks:98
+msgid "🔴 Vermelho"
+msgstr "🔴 赤"
+
+#: usr/local/bin/voidbr-plasma-tweaks:99
+msgid "⬇️ Embaixo"
+msgstr "⬇️ 下"
+
+#: usr/local/bin/voidbr-plasma-tweaks:99
+msgid "⬆️ Em cima"
+msgstr "⬆️ 上"
+
+#: usr/local/bin/voidbr-plasma-tweaks:100
+msgid "⬅️ Esquerda"
+msgstr "⬅️ 左"
+
+#: usr/local/bin/voidbr-plasma-tweaks:100
+msgid "➡️ Direita"
+msgstr "➡️ 右"
+
+#: usr/local/bin/voidbr-plasma-tweaks:101
+msgid "Sempre visível"
+msgstr "常に表示"
+
+#: usr/local/bin/voidbr-plasma-tweaks:102
+msgid "Esconder quando uma janela encostar"
+msgstr "ウィンドウが触れたら隠す"
+
+#: usr/local/bin/voidbr-plasma-tweaks:103
+msgid "Esconder sempre (aparece ao passar o mouse)"
+msgstr "常に隠す（マウスを近づけると表示）"
+
+#: usr/local/bin/voidbr-plasma-tweaks:106
+msgid "Padrão do KDE: – □ ✕ à direita"
+msgstr "KDE の既定: 右に – □ ✕"
+
+#: usr/local/bin/voidbr-plasma-tweaks:107
+msgid "Direita: – □ ✕ (sem o ?)"
+msgstr "右: – □ ✕（? なし）"
+
+#: usr/local/bin/voidbr-plasma-tweaks:108
+msgid "Direita: só ✕"
+msgstr "右: ✕ のみ"
+
+#: usr/local/bin/voidbr-plasma-tweaks:109
+msgid "Esquerda: ✕ – □ (estilo Mac)"
+msgstr "左: ✕ – □（Mac 風）"
+
+#: usr/local/bin/voidbr-plasma-tweaks:110
+msgid "Desligadas"
+msgstr "オフ"
+
+#: usr/local/bin/voidbr-plasma-tweaks:110
+msgid "Rápidas"
+msgstr "速い"
+
+#: usr/local/bin/voidbr-plasma-tweaks:111
+msgid "Normais"
+msgstr "普通"
+
+#: usr/local/bin/voidbr-plasma-tweaks:111
+msgid "Lentas"
+msgstr "遅い"
+
+#: usr/local/bin/voidbr-plasma-tweaks:220
+msgid "kwriteconfig6 não encontrado (pacote kconfig)."
+msgstr "kwriteconfig6 が見つかりません（kconfig パッケージ）。"
+
+#: usr/local/bin/voidbr-plasma-tweaks:304
+msgid "o Plasma não respondeu (plasmashell)"
+msgstr "Plasma が応答しませんでした（plasmashell）"
+
+#: usr/local/bin/voidbr-plasma-tweaks:383
+msgid "estilo global"
+msgstr "グローバルテーマ"
+
+#: usr/local/bin/voidbr-plasma-tweaks:395
+msgid "ícones"
+msgstr "アイコン"
+
+#: usr/local/bin/voidbr-plasma-tweaks:406
+msgid "cor de destaque"
+msgstr "アクセントカラー"
+
+#: usr/local/bin/voidbr-plasma-tweaks:412
+msgid "papel de parede"
+msgstr "壁紙"
+
+#: usr/local/bin/voidbr-plasma-tweaks:414
+msgid "painel"
+msgstr "パネル"
+
+#: usr/local/bin/voidbr-plasma-tweaks:421
+msgid "botões da janela"
+msgstr "ウィンドウのボタン"
+
+#: usr/local/bin/voidbr-plasma-tweaks:424
+msgid "desfoque"
+msgstr "ぼかし"
+
+#: usr/local/bin/voidbr-plasma-tweaks:428
+msgid "animações"
+msgstr "アニメーション"
+
+#: usr/local/bin/voidbr-plasma-tweaks:471
+msgid "Diminuir a fonte (Ctrl -)"
+msgstr "文字を小さく (Ctrl -)"
+
+#: usr/local/bin/voidbr-plasma-tweaks:472
+msgid "Tamanho normal (Ctrl 0)"
+msgstr "標準サイズ (Ctrl 0)"
+
+#: usr/local/bin/voidbr-plasma-tweaks:473
+msgid "Aumentar a fonte (Ctrl +)"
+msgstr "文字を大きく (Ctrl +)"
+
+#: usr/local/bin/voidbr-plasma-tweaks:481
+msgid "ℹ️ Sobre / Créditos"
+msgstr "ℹ️ このアプリについて / クレジット"
+
+#: usr/local/bin/voidbr-plasma-tweaks:507
+msgid "Aparência, painel, janelas, idioma e tela de login"
+msgstr "外観、パネル、ウィンドウ、言語、ログイン画面"
+
+#: usr/local/bin/voidbr-plasma-tweaks:515
+msgid "🎨 Aparência"
+msgstr "🎨 外観"
+
+#: usr/local/bin/voidbr-plasma-tweaks:516
+msgid "📊 Painel"
+msgstr "📊 パネル"
+
+#: usr/local/bin/voidbr-plasma-tweaks:517
+msgid "🪟 Janelas"
+msgstr "🪟 ウィンドウ"
+
+#: usr/local/bin/voidbr-plasma-tweaks:529
+msgid "🌐 Idioma e região"
+msgstr "🌐 言語と地域"
+
+#: usr/local/bin/voidbr-plasma-tweaks:533
+#, python-format
+msgid "aba Idioma e região desligada: %s"
+msgstr "「言語と地域」タブを無効化: %s"
+
+#: usr/local/bin/voidbr-plasma-tweaks:545
+msgid "🔐 Tela de login"
+msgstr "🔐 ログイン画面"
+
+#: usr/local/bin/voidbr-plasma-tweaks:550
+#, python-format
+msgid "aba Tela de login desligada: %s"
+msgstr "ログイン画面タブを無効化: %s"
+
+#: usr/local/bin/voidbr-plasma-tweaks:560
+msgid "🔵 Padrão Plasma"
+msgstr "🔵 Plasma の既定"
+
+#: usr/local/bin/voidbr-plasma-tweaks:563
+msgid "↩️ Padrão VoidBR"
+msgstr "↩️ VoidBR の既定"
+
+#: usr/local/bin/voidbr-plasma-tweaks:566
+msgid "✅ Aplicar"
+msgstr "✅ 適用"
+
+#: usr/local/bin/voidbr-plasma-tweaks:646
+msgid "Estilo"
+msgstr "スタイル"
+
+#: usr/local/bin/voidbr-plasma-tweaks:647
+msgid "Estilo global"
+msgstr "グローバルテーマ"
+
+#: usr/local/bin/voidbr-plasma-tweaks:648
+msgid "cores, tema do Plasma e cursor juntos (como em Configurações › Estilo global)"
+msgstr "色・Plasma のスタイル・カーソルをまとめて（設定 › グローバルテーマ と同じ）"
+
+#: usr/local/bin/voidbr-plasma-tweaks:651
+msgid "Ícones"
+msgstr "アイコン"
+
+#: usr/local/bin/voidbr-plasma-tweaks:652
+msgid "Cor de destaque"
+msgstr "アクセントカラー"
+
+#: usr/local/bin/voidbr-plasma-tweaks:653 usr/local/bin/voidbr-plasma-tweaks:773
+msgid "Papel de parede"
+msgstr "壁紙"
+
+#: usr/local/bin/voidbr-plasma-tweaks:654
+msgid "Imagem"
+msgstr "画像"
+
+#: usr/local/bin/voidbr-plasma-tweaks:658
+msgid "🖼️ Escolher…"
+msgstr "🖼️ 選択…"
+
+#: usr/local/bin/voidbr-plasma-tweaks:665
+msgid "Painel"
+msgstr "パネル"
+
+#: usr/local/bin/voidbr-plasma-tweaks:666
+msgid "Posição"
+msgstr "位置"
+
+#: usr/local/bin/voidbr-plasma-tweaks:667
+msgid "Altura"
+msgstr "高さ"
+
+#: usr/local/bin/voidbr-plasma-tweaks:668
+msgid "Painel flutuante"
+msgstr "フローティングパネル"
+
+#: usr/local/bin/voidbr-plasma-tweaks:669
+msgid "o painel fica solto da borda quando não há janela maximizada"
+msgstr "最大化されたウィンドウがないとき、パネルは端から離れます"
+
+#: usr/local/bin/voidbr-plasma-tweaks:671
+msgid "Esconder"
+msgstr "隠す"
+
+#: usr/local/bin/voidbr-plasma-tweaks:675
+msgid "Barra de título"
+msgstr "タイトルバー"
+
+#: usr/local/bin/voidbr-plasma-tweaks:676
+msgid "Botões"
+msgstr "ボタン"
+
+#: usr/local/bin/voidbr-plasma-tweaks:677
+msgid "Efeitos"
+msgstr "効果"
+
+#: usr/local/bin/voidbr-plasma-tweaks:678
+msgid "Desfoque atrás de painéis e menus"
+msgstr "パネルとメニューの背後をぼかす"
+
+#: usr/local/bin/voidbr-plasma-tweaks:679
+msgid "Animações"
+msgstr "アニメーション"
+
+#: usr/local/bin/voidbr-plasma-tweaks:691
+msgid "— o atual —"
+msgstr "— 現在のもの —"
+
+#: usr/local/bin/voidbr-plasma-tweaks:725
+msgid "✔ Configurações atuais carregadas."
+msgstr "✔ 現在の設定を読み込みました。"
+
+#: usr/local/bin/voidbr-plasma-tweaks:734
+msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
+msgstr "↩️ VoidBR の既定値を読み込みました。✅ 適用 をクリックしてください。"
+
+#: usr/local/bin/voidbr-plasma-tweaks:737
+msgid "Carregar o padrão do Plasma?"
+msgstr "Plasma の既定を読み込みますか？"
+
+#: usr/local/bin/voidbr-plasma-tweaks:738
+msgid ""
+"Estilo Breeze claro, ícones Breeze, cor de destaque do esquema, painel embaixo, botões e animações de fábrica.\n"
+"\n"
+"Nada é gravado até você clicar em ✅ Aplicar. O papel de parede não muda."
+msgstr ""
+"Breeze ライトのテーマ、Breeze アイコン、配色のアクセントカラー、下のパネル、出荷時のボタンとアニメーション。\n"
+"\n"
+"✅ 適用 をクリックするまで何も保存されません。壁紙は変わりません。"
+
+#: usr/local/bin/voidbr-plasma-tweaks:742
+msgid "Cancelar"
+msgstr "キャンセル"
+
+#: usr/local/bin/voidbr-plasma-tweaks:742
+msgid "Carregar"
+msgstr "読み込む"
+
+#: usr/local/bin/voidbr-plasma-tweaks:750
+msgid "🔵 Valores padrão do Plasma carregados. Clique em ✅ Aplicar."
+msgstr "🔵 Plasma の既定値を読み込みました。✅ 適用 をクリックしてください。"
+
+#: usr/local/bin/voidbr-plasma-tweaks:766
+#, python-format
+msgid " — o resto foi aplicado: %s."
+msgstr " — ほかは適用しました: %s。"
+
+#: usr/local/bin/voidbr-plasma-tweaks:768
+#, python-format
+msgid "✅ Aplicado: %s."
+msgstr "✅ 適用しました: %s。"
+
+#: usr/local/bin/voidbr-plasma-tweaks:770
+msgid "ℹ️ Nada mudou."
+msgstr "ℹ️ 変更はありません。"
+
+#: usr/local/bin/voidbr-plasma-tweaks:774
+msgid "Imagens"
+msgstr "画像"
+
+#: usr/local/bin/voidbr-plasma-tweaks:827
+msgid ""
+"Ajustes do VoidBR no Plasma:\n"
+"aparência, painel, janelas,\n"
+"idioma e tela de login."
+msgstr ""
+"Plasma 向けの VoidBR の調整:\n"
+"外観、パネル、ウィンドウ、\n"
+"言語、ログイン画面。"
+
+#: usr/local/bin/voidbr-plasma-tweaks:856
+msgid "Uso: voidbr-plasma-tweaks [--aba aparencia|painel|janelas|regiao|login]"
+msgstr "使い方: voidbr-plasma-tweaks [--aba aparencia|painel|janelas|regiao|login]"

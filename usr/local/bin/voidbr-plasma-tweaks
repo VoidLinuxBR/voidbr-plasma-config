@@ -1,0 +1,866 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+#
+#   voidbr-plasma-tweaks
+#   Created: dom 13 dez 2026 15:55:00 -04
+#   Altered: dom 13 dez 2026 17:30:00 -04
+#
+#   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
+#   Copyright (c) 2026, VoidLinuxBR Team
+#   Assembled By Vilmar Catafesta for the VoidBR project.
+#   All rights reserved.
+#
+#   ChangeLog:
+#   - v1.0 (2026-12-13): Versão inicial — GTK4 + PyGObject, no modelo dos outros
+#     voidbr-*-tweaks. Abas: 🎨 Aparência (estilo global, ícones, cor de destaque,
+#     papel de parede), 📊 Painel (posição, altura, flutuante, esconder),
+#     🪟 Janelas (botões da barra de título, desfoque, animações), 🌐 Idioma e
+#     região (voidbr-utils) e 🔐 Tela de login (voidbr-sddm-themes). Botões
+#     "↩️ Padrão VoidBR", "🔵 Padrão Plasma" e "✅ Aplicar": nada é gravado até o
+#     Aplicar. Grava com as ferramentas do próprio KDE (kwriteconfig6,
+#     plasma-apply-lookandfeel, plasma-apply-colorscheme,
+#     plasma-apply-wallpaperimage e o script do plasmashell). Textos traduzidos
+#     (gettext, domínio voidbr-plasma-tweaks).
+#
+#   Redistribution and use in source and binary forms, with or without
+#   modification, are permitted provided that the following conditions
+#   are met:
+#   1. Redistributions of source code must retain the above copyright
+#      notice, this list of conditions and the following disclaimer.
+#   2. Redistributions in binary form must reproduce the above copyright
+#      notice, this list of conditions and the following disclaimer in the
+#      documentation and/or other materials provided with the distribution.
+#
+#   THIS SOFTWARE IS PROVIDED BY Vilmar Catafesta ''AS IS'' AND ANY EXPRESS OR
+#   IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+#   OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#   IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+#   INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+#   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#   DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+#   THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+#   (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+#   THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+##############################################################################
+"""
+VoidBR Plasma Tweaks - ajustes do VoidBR no KDE Plasma: aparência, painel,
+janelas, idioma e região do sistema e tela de login, sem abrir arquivo de
+configuração.
+
+Requer: PyGObject (GTK4) e as ferramentas do Plasma (kwriteconfig6,
+plasma-apply-*). As abas "Idioma e região" e "Tela de login" vêm de
+/usr/lib/voidbr (voidbr-utils e voidbr-sddm-themes).
+
+O app só guarda a fonte dele mesmo em ~/.config/voidbr/plasma-tweaks.json.
+"""
+
+import gettext
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+from gi.repository import Gtk, Gio, GLib, Pango  # noqa: E402
+
+# Tradução (gettext): textos em pt_BR, traduzidos por
+# /usr/share/locale/<idioma>/LC_MESSAGES/voidbr-plasma-tweaks.mo
+gettext.bindtextdomain("voidbr-plasma-tweaks", "/usr/share/locale")
+gettext.textdomain("voidbr-plasma-tweaks")
+_ = gettext.gettext
+
+VERSAO = "1.0"
+APP_ID = "org.voidbr.PlasmaTweaks"
+MODULOS = "/usr/lib/voidbr"
+
+HOME = os.path.expanduser("~")
+CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.join(HOME, ".config")
+PREFS_APP = os.path.join(CONFIG, "voidbr", "plasma-tweaks.json")
+ESCALA_MIN, ESCALA_MAX = 0.7, 2.0
+
+PAPEL_VOIDBR = "/usr/share/backgrounds/voidbr/voidbr-wallpaper.avif"
+APPLETSRC = "plasma-org.kde.plasma.desktop-appletsrc"
+
+ESTILOS = [("org.kde.breezedark.desktop", _("🌙 Breeze escuro")),
+           ("org.kde.breeze.desktop", _("☀️ Breeze claro")),
+           ("org.kde.breezetwilight.desktop", _("🌗 Breeze crepúsculo"))]
+# cor de destaque: "" = a do esquema de cores
+DESTAQUES = [("", _("Do esquema de cores")),
+             ("233,100,58", _("🟠 Laranja (VoidBR)")),
+             ("61,174,233", _("🔵 Azul")),
+             ("39,174,96", _("🟢 Verde")),
+             ("155,89,182", _("🟣 Roxo")),
+             ("218,68,83", _("🔴 Vermelho"))]
+POSICOES = [("bottom", _("⬇️ Embaixo")), ("top", _("⬆️ Em cima")),
+            ("left", _("⬅️ Esquerda")), ("right", _("➡️ Direita"))]
+ESCONDER = [("none", _("Sempre visível")),
+            ("dodgewindows", _("Esconder quando uma janela encostar")),
+            ("autohide", _("Esconder sempre (aparece ao passar o mouse)"))]
+# botões da barra de título (KWin): M menu, S todas as áreas, H ajuda,
+# I minimizar, A maximizar, X fechar
+BOTOES = [("MS|HIAX", _("Padrão do KDE: – □ ✕ à direita")),
+          ("M|IAX", _("Direita: – □ ✕ (sem o ?)")),
+          ("M|X", _("Direita: só ✕")),
+          ("XIA|M", _("Esquerda: ✕ – □ (estilo Mac)"))]
+ANIMACOES = [("0", _("Desligadas")), ("0.5", _("Rápidas")),
+             ("1", _("Normais")), ("2", _("Lentas"))]
+
+CSS = """
+window { background-color: #1e1f29; }
+label { color: #f1f1f1; }
+.titulo-app { font-size: 20px; font-weight: 800; color: #7dd3fc; }
+.subtitulo { color: #a9b1d6; font-size: 12px; }
+.rotulo-campo { font-weight: bold; }
+.dica { color: #8a8fa8; font-size: 11px; }
+.secao { color: #7aa2f7; font-weight: bold; margin-top: 6px; }
+.aviso { color: #e0af68; }
+.conteudo button.botao-verde, .botao-verde { background: linear-gradient(180deg, #34d399, #059669); color: white;
+    font-weight: bold; border-radius: 10px; padding: 10px 14px; }
+.conteudo button.botao-verde:hover, .botao-verde:hover { background: #34d399; }
+.conteudo button.botao-verde:disabled, .botao-verde:disabled { background: #2a4a3f; color: #8a8fa8; }
+.conteudo button.botao-laranja, .botao-laranja { background: linear-gradient(180deg, #fbbf24, #d97706); color: white;
+    font-weight: bold; border-radius: 10px; padding: 10px 14px; }
+.conteudo button.botao-laranja:hover, .botao-laranja:hover { background: #fbbf24; }
+.conteudo button.botao-azul, .botao-azul { background: linear-gradient(180deg, #60a5fa, #2563eb); color: white;
+    font-weight: bold; border-radius: 10px; padding: 10px 14px; }
+.conteudo button.botao-azul:hover, .botao-azul:hover { background: #60a5fa; }
+.caixa-status { background-color: #2a2b3a; border-radius: 10px; padding: 8px; }
+.cabecalho-app { background-color: #1a1b26; color: #f1f1f1; }
+.botao-fonte { font-weight: bold; padding: 2px 10px; min-height: 24px; background: #3b3d52;
+    color: #f1f1f1; border: 1px solid #4b4e66; }
+.botao-fonte label { color: #f1f1f1; }
+.botao-fonte:hover { background: #4b4e66; }
+.botao-fonte:disabled { background: #2a2b3a; }
+notebook > header, notebook > stack, scrolledwindow, viewport { background-color: #24283b; }
+notebook > header tab label { color: #a9b1d6; }
+notebook > header tab:checked label { color: #ffffff; }
+.conteudo button { background: #3b3d52; color: #f1f1f1; border: 1px solid #4b4e66; }
+.conteudo button label { color: #f1f1f1; }
+popover contents, popover arrow { background-color: #2a2b3a; }
+window.dialog button, window.messagedialog button { background: #3b3d52; border: 1px solid #4b4e66; }
+window.dialog button label, window.messagedialog button label { color: #f1f1f1; }
+"""
+
+
+# ---------------------------------------------------------------------------
+#   preferências do próprio app
+# ---------------------------------------------------------------------------
+
+def ler_prefs_app():
+    try:
+        with open(PREFS_APP, encoding="utf-8") as f:
+            dados = json.load(f)
+        return dados if isinstance(dados, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def gravar_prefs_app(**valores):
+    dados = ler_prefs_app()
+    dados.update(valores)
+    os.makedirs(os.path.dirname(PREFS_APP), exist_ok=True)
+    with open(PREFS_APP, "w", encoding="utf-8") as f:
+        json.dump(dados, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+# ---------------------------------------------------------------------------
+#   configuração do KDE (kreadconfig6/kwriteconfig6; sem elas, lê o arquivo)
+# ---------------------------------------------------------------------------
+
+def _rodar(cmd, timeout=30):
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return p.returncode == 0, (p.stdout or "").strip(), (p.stderr or "").strip()
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return False, "", str(e)
+
+
+def _ler_ini(arquivo, grupos, chave):
+    """Leitura simples de um arquivo do KDE ([A][B] chave=valor), sem o kreadconfig6."""
+    caminho = os.path.join(CONFIG, arquivo)
+    alvo = "".join(f"[{g}]" for g in grupos)
+    atual = None
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            for linha in f:
+                linha = linha.rstrip("\n")
+                if linha.startswith("["):
+                    atual = linha.strip()
+                elif atual == alvo and "=" in linha:
+                    k, v = linha.split("=", 1)
+                    if k.strip() == chave:
+                        return v
+    except OSError:
+        pass
+    return None
+
+
+def kler(arquivo, grupos, chave, padrao=""):
+    if shutil.which("kreadconfig6"):
+        cmd = ["kreadconfig6", "--file", arquivo]
+        for g in grupos:
+            cmd += ["--group", g]
+        ok, saida, _erro = _rodar(cmd + ["--key", chave, "--default", "\x01"])
+        if ok and saida != "\x01":
+            return saida
+        return padrao
+    v = _ler_ini(arquivo, grupos, chave)
+    return padrao if v is None else v
+
+
+def kgravar(arquivo, grupos, chave, valor):
+    """Grava (ou apaga, com valor None) avisando os programas do KDE (--notify)."""
+    if not shutil.which("kwriteconfig6"):
+        raise RuntimeError(_("kwriteconfig6 não encontrado (pacote kconfig)."))
+    cmd = ["kwriteconfig6", "--notify", "--file", arquivo]
+    for g in grupos:
+        cmd += ["--group", g]
+    cmd += ["--key", chave]
+    cmd += ["--delete"] if valor is None else ["--", str(valor)]
+    ok, _saida, erro = _rodar(cmd)
+    if not ok:
+        raise RuntimeError(erro or " ".join(cmd))
+
+
+def _dbus(destino, caminho, interface, metodo, args=None, tipo_args=None):
+    """Chama um método no D-Bus da sessão; devolve o 1º valor da resposta ou None."""
+    try:
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        res = bus.call_sync(destino, caminho, interface, metodo,
+                            GLib.Variant(tipo_args, args) if args is not None else None,
+                            None, Gio.DBusCallFlags.NONE, 15000, None)
+        return res.unpack()[0] if res and res.n_children() else ""
+    except GLib.Error:
+        return None
+
+
+def plasma_script(js):
+    """Roda um script no plasmashell (o mesmo do "Console de script do Plasma")."""
+    return _dbus("org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell",
+                 "evaluateScript", (js,), "(s)")
+
+
+def kwin_recarregar():
+    _dbus("org.kde.KWin", "/KWin", "org.kde.KWin", "reconfigure")
+
+
+# ---------------------------------------------------------------------------
+#   listas
+# ---------------------------------------------------------------------------
+
+def temas_icones():
+    nomes = set()
+    for base in ("/usr/share/icons", os.path.join(HOME, ".local/share/icons"),
+                 os.path.join(HOME, ".icons")):
+        for idx in glob.glob(os.path.join(base, "*", "index.theme")):
+            nome = os.path.basename(os.path.dirname(idx))
+            if nome not in ("default", "hicolor", "locolor") and \
+                    not os.path.isdir(os.path.join(os.path.dirname(idx), "cursors")):
+                nomes.add(nome)
+    return [(n, n) for n in sorted(nomes, key=str.lower)]
+
+
+def estilos_instalados():
+    pastas = ("/usr/share/plasma/look-and-feel",
+              os.path.join(HOME, ".local/share/plasma/look-and-feel"))
+    return [(p, r) for p, r in ESTILOS
+            if any(os.path.isdir(os.path.join(d, p)) for d in pastas)] or list(ESTILOS)
+
+
+# ---------------------------------------------------------------------------
+#   painel (script do plasmashell)
+# ---------------------------------------------------------------------------
+
+PAINEL_LER = ("var p = panels(); print(JSON.stringify(p.length ? {location: p[0].location, "
+              "height: p[0].height, floating: p[0].floating, hiding: p[0].hiding} : {}));")
+
+
+def painel_ler():
+    saida = plasma_script(PAINEL_LER)
+    try:
+        dados = json.loads(saida) if saida else {}
+    except ValueError:
+        dados = {}
+    if not dados:  # fora do Plasma: o que está gravado no skel/arquivo
+        return None
+    return {"posicao": dados.get("location", "bottom"),
+            "altura": int(dados.get("height", 44)),
+            "flutuante": bool(dados.get("floating", True)),
+            "esconder": dados.get("hiding", "none")}
+
+
+def painel_gravar(v):
+    js = ("panels().forEach(function (p) { p.location = %s; p.height = %d; "
+          "p.floating = %s; p.hiding = %s; });" %
+          (json.dumps(v["posicao"]), int(v["altura"]),
+           "true" if v["flutuante"] else "false", json.dumps(v["esconder"])))
+    if plasma_script(js) is None:
+        raise RuntimeError(_("o Plasma não respondeu (plasmashell)"))
+
+
+def papel_atual():
+    caminho = os.path.join(CONFIG, APPLETSRC)
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            m = re.search(r"^Image=(?:file://)?(.+)$", f.read(), re.M)
+        return m.group(1).strip() if m else ""
+    except OSError:
+        return ""
+
+
+# ---------------------------------------------------------------------------
+#   valores
+# ---------------------------------------------------------------------------
+
+def _botoes_atuais():
+    esq = kler("kwinrc", ["org.kde.kdecoration2"], "ButtonsOnLeft", "MS")
+    dir_ = kler("kwinrc", ["org.kde.kdecoration2"], "ButtonsOnRight", "HIAX")
+    return f"{esq}|{dir_}"
+
+
+def valores_atuais():
+    painel = painel_ler() or {"posicao": "bottom", "altura": 44, "flutuante": True,
+                              "esconder": "none"}
+    return {
+        "estilo": kler("kdeglobals", ["KDE"], "LookAndFeelPackage",
+                       "org.kde.breeze.desktop"),
+        "icones": kler("kdeglobals", ["Icons"], "Theme", "breeze"),
+        "destaque": kler("kdeglobals", ["General"], "AccentColor", ""),
+        "papel": papel_atual(),
+        **painel,
+        "botoes": _botoes_atuais(),
+        "desfoque": kler("kwinrc", ["Plugins"], "blurEnabled", "true").lower() != "false",
+        "animacoes": kler("kdeglobals", ["KDE"], "AnimationDurationFactor", "1"),
+    }
+
+
+def _icones_voidbr():
+    nomes = {n for n, _r in temas_icones()}
+    return "Papirus-Dark" if "Papirus-Dark" in nomes else "breeze-dark"
+
+
+def valores_voidbr():
+    """Padrão VoidBR: o skel do voidbr-plasma-config."""
+    return {"estilo": "org.kde.breezedark.desktop", "icones": _icones_voidbr(),
+            "destaque": "233,100,58", "papel": PAPEL_VOIDBR,
+            "posicao": "bottom", "altura": 44, "flutuante": True, "esconder": "none",
+            "botoes": "MS|HIAX", "desfoque": True, "animacoes": "2"}
+
+
+def valores_plasma():
+    """Padrão Plasma: o visual de fábrica do KDE (o papel de parede não muda)."""
+    return {"estilo": "org.kde.breeze.desktop", "icones": "breeze", "destaque": "",
+            "papel": None,
+            "posicao": "bottom", "altura": 44, "flutuante": True, "esconder": "none",
+            "botoes": "MS|HIAX", "desfoque": True, "animacoes": "1"}
+
+
+def aplicar(v, antes):
+    """Grava só o que mudou. Devolve (feito, erros)."""
+    feito, erros = [], []
+
+    def mudou(*ks):
+        return any(v.get(k) != antes.get(k) for k in ks)
+
+    def tentar(nome, func):
+        try:
+            func()
+            feito.append(nome)
+        except (RuntimeError, OSError) as e:
+            erros.append(f"{nome}: {e}")
+
+    if mudou("estilo"):
+        def estilo():
+            ok, _s, erro = _rodar(["plasma-apply-lookandfeel", "--apply", v["estilo"]], 120)
+            if not ok:
+                raise RuntimeError(erro or "plasma-apply-lookandfeel")
+        tentar(_("estilo global"), estilo)
+        # o estilo global troca os ícones: regrava o escolhido logo abaixo
+        antes = dict(antes, icones=None, destaque=None)
+    if mudou("icones"):
+        def icones():
+            ajudante = "/usr/libexec/plasma-changeicons"
+            if os.access(ajudante, os.X_OK):
+                ok, _s, erro = _rodar([ajudante, v["icones"]])
+                if not ok:
+                    raise RuntimeError(erro or ajudante)
+            else:
+                kgravar("kdeglobals", ["Icons"], "Theme", v["icones"])
+        tentar(_("ícones"), icones)
+    if mudou("destaque"):
+        def destaque():
+            if v["destaque"]:
+                cor = "#%02x%02x%02x" % tuple(int(x) for x in v["destaque"].split(","))
+                ok, _s, erro = _rodar(["plasma-apply-colorscheme", "--accent-color", cor])
+                if not ok:
+                    raise RuntimeError(erro or "plasma-apply-colorscheme")
+            else:
+                kgravar("kdeglobals", ["General"], "AccentColor", None)
+                kgravar("kdeglobals", ["General"], "LastUsedCustomAccentColor", None)
+        tentar(_("cor de destaque"), destaque)
+    if v.get("papel") and mudou("papel"):
+        def papel():
+            ok, _s, erro = _rodar(["plasma-apply-wallpaperimage", v["papel"]])
+            if not ok:
+                raise RuntimeError(erro or "plasma-apply-wallpaperimage")
+        tentar(_("papel de parede"), papel)
+    if mudou("posicao", "altura", "flutuante", "esconder"):
+        tentar(_("painel"), lambda: painel_gravar(v))
+    kwin = False
+    if mudou("botoes"):
+        def botoes():
+            esq, dir_ = v["botoes"].split("|")
+            kgravar("kwinrc", ["org.kde.kdecoration2"], "ButtonsOnLeft", esq)
+            kgravar("kwinrc", ["org.kde.kdecoration2"], "ButtonsOnRight", dir_)
+        tentar(_("botões da janela"), botoes)
+        kwin = True
+    if mudou("desfoque"):
+        tentar(_("desfoque"), lambda: kgravar("kwinrc", ["Plugins"], "blurEnabled",
+                                              "true" if v["desfoque"] else "false"))
+        kwin = True
+    if mudou("animacoes"):
+        tentar(_("animações"), lambda: kgravar("kdeglobals", ["KDE"],
+                                               "AnimationDurationFactor", v["animacoes"]))
+        kwin = True
+    if kwin:
+        kwin_recarregar()
+    return feito, erros
+
+
+def _escolha(dd, opcoes, valor):
+    for i, (v, _r) in enumerate(opcoes):
+        if v == valor:
+            dd.set_selected(i)
+            return
+
+
+# ---------------------------------------------------------------------------
+#   janela
+# ---------------------------------------------------------------------------
+
+class JanelaTweaks(Gtk.ApplicationWindow):
+    def __init__(self, app, aba_inicial=None):
+        super().__init__(application=app, title="VoidBR Plasma Tweaks")
+        self.set_default_size(740, 680)
+
+        prov = Gtk.CssProvider()
+        prov.load_from_data(CSS.encode("utf-8"))
+        Gtk.StyleContext.add_provider_for_display(self.get_display(), prov,
+                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.css_fonte = Gtk.CssProvider()
+        Gtk.StyleContext.add_provider_for_display(self.get_display(), self.css_fonte,
+                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
+        try:
+            self.escala_fonte = min(ESCALA_MAX, max(ESCALA_MIN,
+                                                    float(ler_prefs_app().get("font_scale", 1.0))))
+        except (TypeError, ValueError):
+            self.escala_fonte = 1.0
+
+        # --- cabeçalho: fonte à esquerda, menu à direita ---
+        cab = Gtk.HeaderBar()
+        cab.add_css_class("cabecalho-app")
+        self.set_titlebar(cab)
+        fonte = Gtk.Box()
+        fonte.add_css_class("linked")
+        self.b_menor = Gtk.Button(label="A−", tooltip_text=_("Diminuir a fonte (Ctrl -)"))
+        self.b_escala = Gtk.Button(label="100%", tooltip_text=_("Tamanho normal (Ctrl 0)"))
+        self.b_maior = Gtk.Button(label="A+", tooltip_text=_("Aumentar a fonte (Ctrl +)"))
+        for b, passo in ((self.b_menor, -1), (self.b_escala, 0), (self.b_maior, 1)):
+            b.add_css_class("botao-fonte")
+            b.connect("clicked", lambda _b, p=passo: self.mudar_fonte(p))
+            fonte.append(b)
+        cab.pack_start(fonte)
+
+        menu = Gio.Menu()
+        menu.append(_("ℹ️ Sobre / Créditos"), "win.sobre")
+        bmenu = Gtk.MenuButton(icon_name="open-menu-symbolic")
+        bmenu.set_menu_model(menu)
+        cab.pack_end(bmenu)
+        for nome, cb in (("sobre", self.ao_clicar_sobre),
+                         ("fonte_mais", lambda *_a: self.mudar_fonte(1)),
+                         ("fonte_menos", lambda *_a: self.mudar_fonte(-1)),
+                         ("fonte_normal", lambda *_a: self.mudar_fonte(0))):
+            acao = Gio.SimpleAction.new(nome, None)
+            acao.connect("activate", cb)
+            self.add_action(acao)
+        app.set_accels_for_action("win.fonte_mais", ["<Control>plus", "<Control>equal",
+                                                     "<Control>KP_Add"])
+        app.set_accels_for_action("win.fonte_menos", ["<Control>minus", "<Control>KP_Subtract"])
+        app.set_accels_for_action("win.fonte_normal", ["<Control>0", "<Control>KP_0"])
+        self.aplicar_fonte()
+
+        caixa = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        caixa.add_css_class("conteudo")
+        for lado in ("top", "bottom", "start", "end"):
+            getattr(caixa, f"set_margin_{lado}")(16)
+        self.set_child(caixa)
+
+        titulo = Gtk.Label(label="🛠️ VoidBR Plasma Tweaks", xalign=0)
+        titulo.add_css_class("titulo-app")
+        caixa.append(titulo)
+        sub = Gtk.Label(label=_("Aparência, painel, janelas, idioma e tela de login"), xalign=0)
+        sub.add_css_class("subtitulo")
+        caixa.append(sub)
+
+        self.abas = Gtk.Notebook()
+        self.abas.set_vexpand(True)
+        self.abas.set_scrollable(True)
+        self.indice_aba = {}
+        for chave, rotulo, fabrica in (("aparencia", _("🎨 Aparência"), self._aba_aparencia),
+                                       ("painel", _("📊 Painel"), self._aba_painel),
+                                       ("janelas", _("🪟 Janelas"), self._aba_janelas)):
+            rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+            rolagem.set_child(fabrica())
+            self.indice_aba[chave] = self.abas.append_page(rolagem, Gtk.Label(label=rotulo))
+
+        sys.path.insert(0, MODULOS)
+        # aba "Idioma e região": vem do voidbr-utils; cada parte tem o próprio botão
+        try:
+            import voidbr_regiao_aba
+            rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+            rolagem.set_child(voidbr_regiao_aba.criar_aba(self))
+            self.indice_aba["regiao"] = self.abas.append_page(
+                rolagem, Gtk.Label(label=_("🌐 Idioma e região")))
+        except ImportError:
+            pass  # sem o voidbr-utils: o app segue sem a aba
+        except Exception as erro:  # noqa: BLE001 - erro na aba não derruba o app
+            print(_("aba Idioma e região desligada: %s") % erro, file=sys.stderr)
+        # aba "Tela de login": vem do voidbr-sddm-themes; vai junto no ✅ Aplicar
+        self.aba_login = None
+        try:
+            import voidbr_sddm_aba
+            rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+            try:
+                self.aba_login = voidbr_sddm_aba.criar_aba(self, com_botao=False)
+            except TypeError:  # voidbr-sddm-themes antigo: a aba vem com o botão próprio
+                self.aba_login = voidbr_sddm_aba.criar_aba(self)
+            rolagem.set_child(self.aba_login)
+            self.indice_aba["login"] = self.abas.append_page(
+                rolagem, Gtk.Label(label=_("🔐 Tela de login")))
+        except ImportError:
+            pass  # sem o voidbr-sddm-themes: o app segue sem a aba
+        except Exception as erro:  # noqa: BLE001
+            self.aba_login = None
+            print(_("aba Tela de login desligada: %s") % erro, file=sys.stderr)
+        caixa.append(self.abas)
+
+        st = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        st.add_css_class("caixa-status")
+        self.label_status = Gtk.Label(label="", xalign=0, wrap=True)
+        st.append(self.label_status)
+        caixa.append(st)
+
+        linha = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+        b_plasma = Gtk.Button(label=_("🔵 Padrão Plasma"))
+        b_plasma.add_css_class("botao-azul")
+        b_plasma.connect("clicked", self.ao_clicar_plasma)
+        b_voidbr = Gtk.Button(label=_("↩️ Padrão VoidBR"))
+        b_voidbr.add_css_class("botao-laranja")
+        b_voidbr.connect("clicked", self.ao_clicar_voidbr)
+        self.b_aplicar = Gtk.Button(label=_("✅ Aplicar"))
+        self.b_aplicar.add_css_class("botao-verde")
+        self.b_aplicar.connect("clicked", self.ao_clicar_aplicar)
+        for b in (b_plasma, b_voidbr, self.b_aplicar):
+            linha.append(b)
+        caixa.append(linha)
+        # na aba "Idioma e região" cada parte tem o próprio botão: a barra daqui some lá
+        try:
+            voidbr_regiao_aba.esconder_na_aba(self.abas, self.indice_aba.get("regiao"), linha)
+        except (NameError, AttributeError):
+            pass  # sem a aba, ou voidbr-utils antigo
+
+        self.recarregar()
+        if aba_inicial in self.indice_aba:
+            self.abas.set_current_page(self.indice_aba[aba_inicial])
+
+    # ----- blocos de interface -----
+
+    def _grade(self, titulo=None):
+        g = Gtk.Grid(column_spacing=14, row_spacing=10)
+        for lado in ("top", "bottom", "start", "end"):
+            getattr(g, f"set_margin_{lado}")(14)
+        g._linha = 0
+        if titulo:
+            self._secao(g, titulo)
+        return g
+
+    def _secao(self, g, texto):
+        s = Gtk.Label(label=texto, xalign=0)
+        s.add_css_class("secao")
+        g.attach(s, 0, g._linha, 3, 1)
+        g._linha += 1
+
+    def _rotulo(self, g, texto, dica=None):
+        r = Gtk.Label(label=texto, xalign=0, hexpand=True)
+        r.add_css_class("rotulo-campo")
+        g.attach(r, 0, g._linha, 1, 1)
+        if dica:
+            d = Gtk.Label(label=dica, xalign=0, wrap=True)
+            d.add_css_class("dica")
+            g.attach(d, 0, g._linha + 1, 3, 1)
+
+    def _avanca(self, g, dica):
+        g._linha += 2 if dica else 1
+
+    def _chave(self, g, texto, dica=None):
+        self._rotulo(g, texto, dica)
+        sw = Gtk.Switch(halign=Gtk.Align.END, valign=Gtk.Align.CENTER)
+        g.attach(sw, 1, g._linha, 2, 1)
+        self._avanca(g, dica)
+        return sw
+
+    def _lista(self, g, texto, opcoes, dica=None):
+        self._rotulo(g, texto, dica)
+        dd = Gtk.DropDown.new_from_strings([r for _v, r in opcoes])
+        dd._opcoes = list(opcoes)
+        g.attach(dd, 1, g._linha, 2, 1)
+        self._avanca(g, dica)
+        return dd
+
+    def _escala(self, g, texto, minimo, maximo, sufixo="", dica=None):
+        self._rotulo(g, texto, dica)
+        esc = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, minimo, maximo, 1)
+        esc.set_size_request(220, -1)
+        esc.set_draw_value(False)
+        val = Gtk.Label(xalign=1, width_chars=6)
+        esc.connect("value-changed", lambda e: val.set_text(f"{int(e.get_value())}{sufixo}"))
+        g.attach(esc, 1, g._linha, 1, 1)
+        g.attach(val, 2, g._linha, 1, 1)
+        self._avanca(g, dica)
+        return esc
+
+    @staticmethod
+    def _valor_dd(dd):
+        i = dd.get_selected()
+        return dd._opcoes[i][0] if 0 <= i < len(dd._opcoes) else None
+
+    # ----- abas -----
+
+    def _aba_aparencia(self):
+        g = self._grade(_("Estilo"))
+        self.w_estilo = self._lista(g, _("Estilo global"), estilos_instalados(),
+                                    _("cores, tema do Plasma e cursor juntos (como em "
+                                      "Configurações › Estilo global)"))
+        self.op_icones = temas_icones() or [("breeze", "breeze")]
+        self.w_icones = self._lista(g, _("Ícones"), self.op_icones)
+        self.w_destaque = self._lista(g, _("Cor de destaque"), DESTAQUES)
+        self._secao(g, _("Papel de parede"))
+        self._rotulo(g, _("Imagem"))
+        self.l_papel = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.MIDDLE,
+                                 max_width_chars=28)
+        g.attach(self.l_papel, 1, g._linha, 1, 1)
+        b = Gtk.Button(label=_("🖼️ Escolher…"))
+        b.connect("clicked", self.ao_escolher_papel)
+        g.attach(b, 2, g._linha, 1, 1)
+        g._linha += 1
+        return g
+
+    def _aba_painel(self):
+        g = self._grade(_("Painel"))
+        self.w_posicao = self._lista(g, _("Posição"), POSICOES)
+        self.w_altura = self._escala(g, _("Altura"), 24, 96, " px")
+        self.w_flutuante = self._chave(g, _("Painel flutuante"),
+                                       _("o painel fica solto da borda quando não há "
+                                         "janela maximizada"))
+        self.w_esconder = self._lista(g, _("Esconder"), ESCONDER)
+        return g
+
+    def _aba_janelas(self):
+        g = self._grade(_("Barra de título"))
+        self.w_botoes = self._lista(g, _("Botões"), BOTOES)
+        self._secao(g, _("Efeitos"))
+        self.w_desfoque = self._chave(g, _("Desfoque atrás de painéis e menus"))
+        self.w_animacoes = self._lista(g, _("Animações"), ANIMACOES)
+        return g
+
+    # ----- valores na tela -----
+
+    def mostrar(self, v):
+        _escolha(self.w_estilo, self.w_estilo._opcoes, v["estilo"])
+        _escolha(self.w_icones, self.op_icones, v["icones"])
+        _escolha(self.w_destaque, DESTAQUES, v["destaque"] or "")
+        if v.get("papel") is not None:
+            self.papel = v["papel"]
+        self.l_papel.set_text(os.path.basename(self.papel) if self.papel
+                              else _("— o atual —"))
+        _escolha(self.w_posicao, POSICOES, v["posicao"])
+        self.w_altura.set_value(v["altura"])
+        self.w_flutuante.set_active(v["flutuante"])
+        _escolha(self.w_esconder, ESCONDER, v["esconder"])
+        _escolha(self.w_botoes, BOTOES, v["botoes"])
+        self.w_desfoque.set_active(v["desfoque"])
+        anim = v["animacoes"]
+        try:  # "1.0" e "1" são o mesmo
+            anim = next(a for a, _r in ANIMACOES if float(a) == float(anim))
+        except (StopIteration, ValueError):
+            anim = "1"
+        _escolha(self.w_animacoes, ANIMACOES, anim)
+
+    def coletar(self):
+        return {
+            "estilo": self._valor_dd(self.w_estilo),
+            "icones": self._valor_dd(self.w_icones),
+            "destaque": self._valor_dd(self.w_destaque),
+            "papel": self.papel,
+            "posicao": self._valor_dd(self.w_posicao),
+            "altura": int(self.w_altura.get_value()),
+            "flutuante": self.w_flutuante.get_active(),
+            "esconder": self._valor_dd(self.w_esconder),
+            "botoes": self._valor_dd(self.w_botoes),
+            "desfoque": self.w_desfoque.get_active(),
+            "animacoes": self._valor_dd(self.w_animacoes),
+        }
+
+    def recarregar(self):
+        self.papel = ""
+        self.antes = valores_atuais()
+        self.mostrar(self.antes)
+        self.antes = self.coletar()  # já normalizado como a tela mostra
+        self.status(_("✔ Configurações atuais carregadas."))
+
+    def status(self, texto):
+        self.label_status.set_text(texto)
+
+    # ----- botões -----
+
+    def ao_clicar_voidbr(self, *_args):
+        self.mostrar(valores_voidbr())
+        self.status(_("↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."))
+
+    def ao_clicar_plasma(self, *_args):
+        dlg = Gtk.AlertDialog(message=_("Carregar o padrão do Plasma?"),
+                              detail=_("Estilo Breeze claro, ícones Breeze, cor de destaque do "
+                                     "esquema, painel embaixo, botões e animações de fábrica."
+                                     "\n\nNada é gravado até você clicar em ✅ Aplicar. O papel "
+                                     "de parede não muda."))
+        dlg.set_buttons([_("Cancelar"), _("Carregar")])
+        dlg.set_cancel_button(0)
+        dlg.set_default_button(1)
+
+        def resposta(d, res):
+            try:
+                if d.choose_finish(res) == 1:
+                    self.mostrar(valores_plasma())
+                    self.status(_("🔵 Valores padrão do Plasma carregados. "
+                                  "Clique em ✅ Aplicar."))
+            except GLib.Error:
+                pass
+        dlg.choose(self, None, resposta)
+
+    def ao_clicar_aplicar(self, *_args):
+        # a tela de login (aba do voidbr-sddm-themes) vai junto no mesmo Aplicar
+        pendente = getattr(self.aba_login, "pendente", None)
+        if pendente is not None and pendente():
+            self.aba_login.aplicar()
+        v = self.coletar()
+        feito, erros = aplicar(v, self.antes)
+        self.antes = v
+        if erros:
+            self.status("⚠️ " + "; ".join(erros) +
+                        ((_(" — o resto foi aplicado: %s.") % ", ".join(feito)) if feito else ""))
+        elif feito:
+            self.status(_("✅ Aplicado: %s.") % ", ".join(feito))
+        elif not getattr(self.aba_login, "ocupado", False):
+            self.status(_("ℹ️ Nada mudou."))
+
+    def ao_escolher_papel(self, *_args):
+        dlg = Gtk.FileDialog(title=_("Papel de parede"), modal=True)
+        filtro = Gtk.FileFilter(name=_("Imagens"))
+        filtro.add_mime_type("image/*")
+        lista = Gio.ListStore.new(Gtk.FileFilter)
+        lista.append(filtro)
+        dlg.set_filters(lista)
+        pasta = os.path.dirname(self.papel) if self.papel else os.path.dirname(PAPEL_VOIDBR)
+        if os.path.isdir(pasta):
+            dlg.set_initial_folder(Gio.File.new_for_path(pasta))
+
+        def fim(d, res):
+            try:
+                f = d.open_finish(res)
+            except GLib.Error:
+                return
+            if f and f.get_path():
+                self.papel = f.get_path()
+                self.l_papel.set_text(os.path.basename(self.papel))
+        dlg.open(self, None, fim)
+
+    # ----- fonte do app -----
+
+    def aplicar_fonte(self):
+        nome = Gtk.Settings.get_default().props.gtk_font_name or ""
+        m = re.search(r"(\d+(?:\.\d+)?)\s*$", nome)
+        base = float(m.group(1)) if m else 11.0
+        s = self.escala_fonte
+        self.css_fonte.load_from_data((
+            f"window, window * {{ font-size: {base * s:.1f}pt; }}\n"
+            f".titulo-app {{ font-size: {20 * s:.0f}px; }}\n"
+            f".subtitulo {{ font-size: {12 * s:.0f}px; }}\n"
+            f".dica {{ font-size: {11 * s:.0f}px; }}\n").encode("utf-8"))
+        for w in Gtk.Window.list_toplevels():
+            w.queue_resize()
+        self.b_escala.set_label(f"{round(s * 100)}%")
+        self.b_menor.set_sensitive(s > ESCALA_MIN + 0.001)
+        self.b_maior.set_sensitive(s < ESCALA_MAX - 0.001)
+
+    def mudar_fonte(self, passo):
+        nova = 1.0 if passo == 0 else round(self.escala_fonte + 0.1 * passo, 2)
+        nova = min(ESCALA_MAX, max(ESCALA_MIN, nova))
+        if nova == self.escala_fonte and passo:
+            return
+        self.escala_fonte = nova
+        self.aplicar_fonte()
+        try:
+            gravar_prefs_app(font_scale=nova)
+        except OSError:
+            pass
+
+    def ao_clicar_sobre(self, *_args):
+        sobre = Gtk.AboutDialog(transient_for=self, modal=True)
+        sobre.set_program_name("VoidBR Plasma Tweaks")
+        sobre.set_version(VERSAO)
+        sobre.set_comments(_("Ajustes do VoidBR no Plasma:\naparência, painel, janelas,\n"
+                             "idioma e tela de login."))
+        sobre.set_authors(["Vilmar Catafesta <vcatafesta@gmail.com>"])
+        sobre.set_copyright("© 2026 Vilmar Catafesta")
+        sobre.set_website("https://voidbr.org")
+        sobre.set_website_label("voidbr.org")
+        sobre.set_license_type(Gtk.License.BSD)
+        sobre.set_logo_icon_name("preferences-desktop")
+        sobre.present()
+
+
+class AppTweaks(Gtk.Application):
+    def __init__(self, aba=None):
+        super().__init__(application_id=APP_ID,
+                         flags=getattr(Gio.ApplicationFlags, "DEFAULT_FLAGS",
+                                       Gio.ApplicationFlags.FLAGS_NONE))
+        self.aba = aba
+
+    def do_activate(self):
+        janela = self.props.active_window or JanelaTweaks(self, self.aba)
+        janela.present()
+
+
+def main():
+    args = sys.argv[1:]
+    if "--version" in args:
+        print(f"voidbr-plasma-tweaks {VERSAO}")
+        return 0
+    if "--help" in args or "-h" in args:
+        print(_("Uso: voidbr-plasma-tweaks [--aba aparencia|painel|janelas|regiao|login]"))
+        return 0
+    aba = None
+    if "--aba" in args:
+        i = args.index("--aba")
+        aba = args[i + 1] if i + 1 < len(args) else None
+    return AppTweaks(aba).run([sys.argv[0]])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

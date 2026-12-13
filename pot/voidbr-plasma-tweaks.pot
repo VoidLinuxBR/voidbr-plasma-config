@@ -1,0 +1,353 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-plasma-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-plasma-tweaks\n"
+"POT-Creation-Date: 2026-12-13 16:16-0400\n"
+"PO-Revision-Date: 2026-12-13 16:16-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: none\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: usr/local/bin/voidbr-plasma-tweaks:89
+msgid "🌙 Breeze escuro"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:90
+msgid "☀️ Breeze claro"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:91
+msgid "🌗 Breeze crepúsculo"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:93
+msgid "Do esquema de cores"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:94
+msgid "🟠 Laranja (VoidBR)"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:95
+msgid "🔵 Azul"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:96
+msgid "🟢 Verde"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:97
+msgid "🟣 Roxo"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:98
+msgid "🔴 Vermelho"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:99
+msgid "⬇️ Embaixo"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:99
+msgid "⬆️ Em cima"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:100
+msgid "⬅️ Esquerda"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:100
+msgid "➡️ Direita"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:101
+msgid "Sempre visível"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:102
+msgid "Esconder quando uma janela encostar"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:103
+msgid "Esconder sempre (aparece ao passar o mouse)"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:106
+msgid "Padrão do KDE: – □ ✕ à direita"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:107
+msgid "Direita: – □ ✕ (sem o ?)"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:108
+msgid "Direita: só ✕"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:109
+msgid "Esquerda: ✕ – □ (estilo Mac)"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:110
+msgid "Desligadas"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:110
+msgid "Rápidas"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:111
+msgid "Normais"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:111
+msgid "Lentas"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:220
+msgid "kwriteconfig6 não encontrado (pacote kconfig)."
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:304
+msgid "o Plasma não respondeu (plasmashell)"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:383
+msgid "estilo global"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:395
+msgid "ícones"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:406
+msgid "cor de destaque"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:412
+msgid "papel de parede"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:414
+msgid "painel"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:421
+msgid "botões da janela"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:424
+msgid "desfoque"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:428
+msgid "animações"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:471
+msgid "Diminuir a fonte (Ctrl -)"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:472
+msgid "Tamanho normal (Ctrl 0)"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:473
+msgid "Aumentar a fonte (Ctrl +)"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:481
+msgid "ℹ️ Sobre / Créditos"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:507
+msgid "Aparência, painel, janelas, idioma e tela de login"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:515
+msgid "🎨 Aparência"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:516
+msgid "📊 Painel"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:517
+msgid "🪟 Janelas"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:529
+msgid "🌐 Idioma e região"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:533
+#, python-format
+msgid "aba Idioma e região desligada: %s"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:545
+msgid "🔐 Tela de login"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:550
+#, python-format
+msgid "aba Tela de login desligada: %s"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:560
+msgid "🔵 Padrão Plasma"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:563
+msgid "↩️ Padrão VoidBR"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:566
+msgid "✅ Aplicar"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:646
+msgid "Estilo"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:647
+msgid "Estilo global"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:648
+msgid "cores, tema do Plasma e cursor juntos (como em Configurações › Estilo global)"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:651
+msgid "Ícones"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:652
+msgid "Cor de destaque"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:653 usr/local/bin/voidbr-plasma-tweaks:773
+msgid "Papel de parede"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:654
+msgid "Imagem"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:658
+msgid "🖼️ Escolher…"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:665
+msgid "Painel"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:666
+msgid "Posição"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:667
+msgid "Altura"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:668
+msgid "Painel flutuante"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:669
+msgid "o painel fica solto da borda quando não há janela maximizada"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:671
+msgid "Esconder"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:675
+msgid "Barra de título"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:676
+msgid "Botões"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:677
+msgid "Efeitos"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:678
+msgid "Desfoque atrás de painéis e menus"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:679
+msgid "Animações"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:691
+msgid "— o atual —"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:725
+msgid "✔ Configurações atuais carregadas."
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:734
+msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:737
+msgid "Carregar o padrão do Plasma?"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:738
+msgid ""
+"Estilo Breeze claro, ícones Breeze, cor de destaque do esquema, painel embaixo, botões e animações de fábrica.\n"
+"\n"
+"Nada é gravado até você clicar em ✅ Aplicar. O papel de parede não muda."
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:742
+msgid "Cancelar"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:742
+msgid "Carregar"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:750
+msgid "🔵 Valores padrão do Plasma carregados. Clique em ✅ Aplicar."
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:766
+#, python-format
+msgid " — o resto foi aplicado: %s."
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:768
+#, python-format
+msgid "✅ Aplicado: %s."
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:770
+msgid "ℹ️ Nada mudou."
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:774
+msgid "Imagens"
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:827
+msgid ""
+"Ajustes do VoidBR no Plasma:\n"
+"aparência, painel, janelas,\n"
+"idioma e tela de login."
+msgstr ""
+
+#: usr/local/bin/voidbr-plasma-tweaks:856
+msgid "Uso: voidbr-plasma-tweaks [--aba aparencia|painel|janelas|regiao|login]"
+msgstr ""
