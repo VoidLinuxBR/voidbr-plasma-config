@@ -3,7 +3,7 @@
 #
 #   voidbr-plasma-tweaks
 #   Created: dom 13 dez 2026 15:55:00 -04
-#   Altered: ter 15 dez 2026 11:59:30 -04
+#   Altered: ter 15 dez 2026 12:54:18 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -26,6 +26,8 @@
 #     mexem na pasta; pode restaurar a guardada) e o modo na barra de status.
 #     "↩️ Padrão VoidBR" e "🔵 Padrão Plasma" marcam o modo ao Aplicar (antes de
 #     gravar; ao sair do modo Usuário, a configuração dele é guardada).
+#   - v1.2 (2026-12-15): Botão "🗂️ Perfis" (voidbr_modo_ui): salvar/carregar
+#     perfis da configuração e restaurar backups.
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -79,7 +81,7 @@ gettext.bindtextdomain("voidbr-plasma-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-plasma-tweaks")
 _ = gettext.gettext
 
-VERSAO = "1.1"
+VERSAO = "1.2"
 APP_ID = "org.voidbr.PlasmaTweaks"
 MODULOS = "/usr/lib/voidbr"
 
@@ -580,6 +582,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.b_aplicar.connect("clicked", self.ao_clicar_aplicar)
         if self.modo_ui:
             linha.append(self.modo_ui.criar_botao_usuario(self, "Plasma", self.ao_mudar_modo))
+            if hasattr(self.modo_ui, "criar_botao_perfis"):  # voidbr-utils antigo não tem
+                linha.append(self.modo_ui.criar_botao_perfis(self, self.ao_mudar_modo))
         for b in (b_plasma, b_voidbr, self.b_aplicar):
             linha.append(b)
         caixa.append(linha)
@@ -745,7 +749,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.label_status.set_text(texto)
 
     def ao_mudar_modo(self, texto):
-        # botão "👤 Usuário": a configuração pode ter voltado do backup
+        # botões "👤 Usuário" e "🗂️ Perfis": a configuração pode ter mudado
         self.recarregar()
         self.status(texto)
 
