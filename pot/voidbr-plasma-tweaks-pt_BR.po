@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr-plasma-tweaks\n"
-"POT-Creation-Date: 2026-12-13 16:16-0400\n"
-"PO-Revision-Date: 2026-12-13 16:16-0400\n"
+"POT-Creation-Date: 2026-12-16 00:01-0400\n"
+"PO-Revision-Date: 2026-12-16 00:01-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: pt_BR <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: pt_BR\n"
@@ -14,297 +14,442 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: usr/local/bin/voidbr-plasma-tweaks:89
+#: usr/local/bin/voidbr-plasma-tweaks:105
 msgid "🌙 Breeze escuro"
 msgstr "🌙 Breeze escuro"
 
-#: usr/local/bin/voidbr-plasma-tweaks:90
+#: usr/local/bin/voidbr-plasma-tweaks:106
 msgid "☀️ Breeze claro"
 msgstr "☀️ Breeze claro"
 
-#: usr/local/bin/voidbr-plasma-tweaks:91
+#: usr/local/bin/voidbr-plasma-tweaks:107
 msgid "🌗 Breeze crepúsculo"
 msgstr "🌗 Breeze crepúsculo"
 
-#: usr/local/bin/voidbr-plasma-tweaks:93
+#: usr/local/bin/voidbr-plasma-tweaks:109
 msgid "Do esquema de cores"
 msgstr "Do esquema de cores"
 
-#: usr/local/bin/voidbr-plasma-tweaks:94
+#: usr/local/bin/voidbr-plasma-tweaks:110
 msgid "🟠 Laranja (VoidBR)"
 msgstr "🟠 Laranja (VoidBR)"
 
-#: usr/local/bin/voidbr-plasma-tweaks:95
+#: usr/local/bin/voidbr-plasma-tweaks:111
 msgid "🔵 Azul"
 msgstr "🔵 Azul"
 
-#: usr/local/bin/voidbr-plasma-tweaks:96
+#: usr/local/bin/voidbr-plasma-tweaks:112
 msgid "🟢 Verde"
 msgstr "🟢 Verde"
 
-#: usr/local/bin/voidbr-plasma-tweaks:97
+#: usr/local/bin/voidbr-plasma-tweaks:113
 msgid "🟣 Roxo"
 msgstr "🟣 Roxo"
 
-#: usr/local/bin/voidbr-plasma-tweaks:98
+#: usr/local/bin/voidbr-plasma-tweaks:114
 msgid "🔴 Vermelho"
 msgstr "🔴 Vermelho"
 
-#: usr/local/bin/voidbr-plasma-tweaks:99
+#: usr/local/bin/voidbr-plasma-tweaks:115
 msgid "⬇️ Embaixo"
 msgstr "⬇️ Embaixo"
 
-#: usr/local/bin/voidbr-plasma-tweaks:99
+#: usr/local/bin/voidbr-plasma-tweaks:115
 msgid "⬆️ Em cima"
 msgstr "⬆️ Em cima"
 
-#: usr/local/bin/voidbr-plasma-tweaks:100
+#: usr/local/bin/voidbr-plasma-tweaks:116
 msgid "⬅️ Esquerda"
 msgstr "⬅️ Esquerda"
 
-#: usr/local/bin/voidbr-plasma-tweaks:100
+#: usr/local/bin/voidbr-plasma-tweaks:116
 msgid "➡️ Direita"
 msgstr "➡️ Direita"
 
-#: usr/local/bin/voidbr-plasma-tweaks:101
+#: usr/local/bin/voidbr-plasma-tweaks:117
 msgid "Sempre visível"
 msgstr "Sempre visível"
 
-#: usr/local/bin/voidbr-plasma-tweaks:102
+#: usr/local/bin/voidbr-plasma-tweaks:118
 msgid "Esconder quando uma janela encostar"
 msgstr "Esconder quando uma janela encostar"
 
-#: usr/local/bin/voidbr-plasma-tweaks:103
+#: usr/local/bin/voidbr-plasma-tweaks:119
 msgid "Esconder sempre (aparece ao passar o mouse)"
 msgstr "Esconder sempre (aparece ao passar o mouse)"
 
-#: usr/local/bin/voidbr-plasma-tweaks:106
+#: usr/local/bin/voidbr-plasma-tweaks:122
 msgid "Padrão do KDE: – □ ✕ à direita"
 msgstr "Padrão do KDE: – □ ✕ à direita"
 
-#: usr/local/bin/voidbr-plasma-tweaks:107
+#: usr/local/bin/voidbr-plasma-tweaks:123
 msgid "Direita: – □ ✕ (sem o ?)"
 msgstr "Direita: – □ ✕ (sem o ?)"
 
-#: usr/local/bin/voidbr-plasma-tweaks:108
+#: usr/local/bin/voidbr-plasma-tweaks:124
 msgid "Direita: só ✕"
 msgstr "Direita: só ✕"
 
-#: usr/local/bin/voidbr-plasma-tweaks:109
+#: usr/local/bin/voidbr-plasma-tweaks:125
 msgid "Esquerda: ✕ – □ (estilo Mac)"
 msgstr "Esquerda: ✕ – □ (estilo Mac)"
 
-#: usr/local/bin/voidbr-plasma-tweaks:110
+#: usr/local/bin/voidbr-plasma-tweaks:126
 msgid "Desligadas"
 msgstr "Desligadas"
 
-#: usr/local/bin/voidbr-plasma-tweaks:110
+#: usr/local/bin/voidbr-plasma-tweaks:126
 msgid "Rápidas"
 msgstr "Rápidas"
 
-#: usr/local/bin/voidbr-plasma-tweaks:111
+#: usr/local/bin/voidbr-plasma-tweaks:127
 msgid "Normais"
 msgstr "Normais"
 
-#: usr/local/bin/voidbr-plasma-tweaks:111
+#: usr/local/bin/voidbr-plasma-tweaks:127
 msgid "Lentas"
 msgstr "Lentas"
 
-#: usr/local/bin/voidbr-plasma-tweaks:220
+#: usr/local/bin/voidbr-plasma-tweaks:236
 msgid "kwriteconfig6 não encontrado (pacote kconfig)."
 msgstr "kwriteconfig6 não encontrado (pacote kconfig)."
 
-#: usr/local/bin/voidbr-plasma-tweaks:304
+#: usr/local/bin/voidbr-plasma-tweaks:462
 msgid "o Plasma não respondeu (plasmashell)"
 msgstr "o Plasma não respondeu (plasmashell)"
 
-#: usr/local/bin/voidbr-plasma-tweaks:383
+#: usr/local/bin/voidbr-plasma-tweaks:550
 msgid "estilo global"
 msgstr "estilo global"
 
-#: usr/local/bin/voidbr-plasma-tweaks:395
+#: usr/local/bin/voidbr-plasma-tweaks:562
 msgid "ícones"
 msgstr "ícones"
 
-#: usr/local/bin/voidbr-plasma-tweaks:406
+#: usr/local/bin/voidbr-plasma-tweaks:573
 msgid "cor de destaque"
 msgstr "cor de destaque"
 
-#: usr/local/bin/voidbr-plasma-tweaks:412
+#: usr/local/bin/voidbr-plasma-tweaks:579
 msgid "papel de parede"
 msgstr "papel de parede"
 
-#: usr/local/bin/voidbr-plasma-tweaks:414
+#: usr/local/bin/voidbr-plasma-tweaks:581
 msgid "painel"
 msgstr "painel"
 
-#: usr/local/bin/voidbr-plasma-tweaks:421
+#: usr/local/bin/voidbr-plasma-tweaks:588
 msgid "botões da janela"
 msgstr "botões da janela"
 
-#: usr/local/bin/voidbr-plasma-tweaks:424
+#: usr/local/bin/voidbr-plasma-tweaks:591
 msgid "desfoque"
 msgstr "desfoque"
 
-#: usr/local/bin/voidbr-plasma-tweaks:428
+#: usr/local/bin/voidbr-plasma-tweaks:595
 msgid "animações"
 msgstr "animações"
 
-#: usr/local/bin/voidbr-plasma-tweaks:471
+#: usr/local/bin/voidbr-plasma-tweaks:599
+msgid "áreas de trabalho"
+msgstr "áreas de trabalho"
+
+#: usr/local/bin/voidbr-plasma-tweaks:606
+msgid "teclado"
+msgstr "teclado"
+
+#: usr/local/bin/voidbr-plasma-tweaks:611
+msgid "nenhum touchpad encontrado (o Plasma precisa estar aberto)"
+msgstr "nenhum touchpad encontrado (o Plasma precisa estar aberto)"
+
+#: usr/local/bin/voidbr-plasma-tweaks:616 usr/local/bin/voidbr-plasma-tweaks:1003
+msgid "touchpad"
+msgstr "touchpad"
+
+#: usr/local/bin/voidbr-plasma-tweaks:621
+msgid "nenhum mouse encontrado (o Plasma precisa estar aberto)"
+msgstr "nenhum mouse encontrado (o Plasma precisa estar aberto)"
+
+#: usr/local/bin/voidbr-plasma-tweaks:625 usr/local/bin/voidbr-plasma-tweaks:1003
+msgid "mouse"
+msgstr "mouse"
+
+#: usr/local/bin/voidbr-plasma-tweaks:666
 msgid "Diminuir a fonte (Ctrl -)"
 msgstr "Diminuir a fonte (Ctrl -)"
 
-#: usr/local/bin/voidbr-plasma-tweaks:472
+#: usr/local/bin/voidbr-plasma-tweaks:667
 msgid "Tamanho normal (Ctrl 0)"
 msgstr "Tamanho normal (Ctrl 0)"
 
-#: usr/local/bin/voidbr-plasma-tweaks:473
+#: usr/local/bin/voidbr-plasma-tweaks:668
 msgid "Aumentar a fonte (Ctrl +)"
 msgstr "Aumentar a fonte (Ctrl +)"
 
-#: usr/local/bin/voidbr-plasma-tweaks:481
+#: usr/local/bin/voidbr-plasma-tweaks:676
+msgid "⚙️ Configurações do sistema"
+msgstr "⚙️ Configurações do sistema"
+
+#: usr/local/bin/voidbr-plasma-tweaks:677
 msgid "ℹ️ Sobre / Créditos"
 msgstr "ℹ️ Sobre / Créditos"
 
-#: usr/local/bin/voidbr-plasma-tweaks:507
-msgid "Aparência, painel, janelas, idioma e tela de login"
-msgstr "Aparência, painel, janelas, idioma e tela de login"
+#: usr/local/bin/voidbr-plasma-tweaks:704
+msgid "Aparência, painel, janelas, papel de parede, teclado, áreas de trabalho, idioma e tela de login"
+msgstr "Aparência, painel, janelas, papel de parede, teclado, áreas de trabalho, idioma e tela de login"
 
-#: usr/local/bin/voidbr-plasma-tweaks:515
+#: usr/local/bin/voidbr-plasma-tweaks:713
 msgid "🎨 Aparência"
 msgstr "🎨 Aparência"
 
-#: usr/local/bin/voidbr-plasma-tweaks:516
+#: usr/local/bin/voidbr-plasma-tweaks:714
 msgid "📊 Painel"
 msgstr "📊 Painel"
 
-#: usr/local/bin/voidbr-plasma-tweaks:517
+#: usr/local/bin/voidbr-plasma-tweaks:715
 msgid "🪟 Janelas"
 msgstr "🪟 Janelas"
 
-#: usr/local/bin/voidbr-plasma-tweaks:529
+#: usr/local/bin/voidbr-plasma-tweaks:716
+msgid "🖼️ Papel de parede"
+msgstr "🖼️ Papel de parede"
+
+#: usr/local/bin/voidbr-plasma-tweaks:717
+msgid "⌨️ Teclado, mouse e touchpad"
+msgstr "⌨️ Teclado, mouse e touchpad"
+
+#: usr/local/bin/voidbr-plasma-tweaks:719
+msgid "🗂️ Áreas de trabalho"
+msgstr "🗂️ Áreas de trabalho"
+
+#: usr/local/bin/voidbr-plasma-tweaks:738
 msgid "🌐 Idioma e região"
 msgstr "🌐 Idioma e região"
 
-#: usr/local/bin/voidbr-plasma-tweaks:533
+#: usr/local/bin/voidbr-plasma-tweaks:742
 #, python-format
 msgid "aba Idioma e região desligada: %s"
 msgstr "aba Idioma e região desligada: %s"
 
-#: usr/local/bin/voidbr-plasma-tweaks:545
+#: usr/local/bin/voidbr-plasma-tweaks:754
 msgid "🔐 Tela de login"
 msgstr "🔐 Tela de login"
 
-#: usr/local/bin/voidbr-plasma-tweaks:550
+#: usr/local/bin/voidbr-plasma-tweaks:759
 #, python-format
 msgid "aba Tela de login desligada: %s"
 msgstr "aba Tela de login desligada: %s"
 
-#: usr/local/bin/voidbr-plasma-tweaks:560
+#: usr/local/bin/voidbr-plasma-tweaks:769
 msgid "🔵 Padrão Plasma"
 msgstr "🔵 Padrão Plasma"
 
-#: usr/local/bin/voidbr-plasma-tweaks:563
+#: usr/local/bin/voidbr-plasma-tweaks:772
 msgid "↩️ Padrão VoidBR"
 msgstr "↩️ Padrão VoidBR"
 
-#: usr/local/bin/voidbr-plasma-tweaks:566
+#: usr/local/bin/voidbr-plasma-tweaks:775
 msgid "✅ Aplicar"
 msgstr "✅ Aplicar"
 
-#: usr/local/bin/voidbr-plasma-tweaks:646
+#: usr/local/bin/voidbr-plasma-tweaks:859
 msgid "Estilo"
 msgstr "Estilo"
 
-#: usr/local/bin/voidbr-plasma-tweaks:647
+#: usr/local/bin/voidbr-plasma-tweaks:860
 msgid "Estilo global"
 msgstr "Estilo global"
 
-#: usr/local/bin/voidbr-plasma-tweaks:648
+#: usr/local/bin/voidbr-plasma-tweaks:861
 msgid "cores, tema do Plasma e cursor juntos (como em Configurações › Estilo global)"
 msgstr "cores, tema do Plasma e cursor juntos (como em Configurações › Estilo global)"
 
-#: usr/local/bin/voidbr-plasma-tweaks:651
+#: usr/local/bin/voidbr-plasma-tweaks:864
 msgid "Ícones"
 msgstr "Ícones"
 
-#: usr/local/bin/voidbr-plasma-tweaks:652
+#: usr/local/bin/voidbr-plasma-tweaks:865
 msgid "Cor de destaque"
 msgstr "Cor de destaque"
 
-#: usr/local/bin/voidbr-plasma-tweaks:653 usr/local/bin/voidbr-plasma-tweaks:773
+#: usr/local/bin/voidbr-plasma-tweaks:869 usr/local/bin/voidbr-plasma-tweaks:1105
 msgid "Papel de parede"
 msgstr "Papel de parede"
 
-#: usr/local/bin/voidbr-plasma-tweaks:654
+#: usr/local/bin/voidbr-plasma-tweaks:871
 msgid "Imagem"
 msgstr "Imagem"
 
-#: usr/local/bin/voidbr-plasma-tweaks:658
+#: usr/local/bin/voidbr-plasma-tweaks:872
+msgid "Imagens do voidbr-wallpapers e de ~/.local/share/backgrounds."
+msgstr "Imagens do voidbr-wallpapers e de ~/.local/share/backgrounds."
+
+#: usr/local/bin/voidbr-plasma-tweaks:874
+msgid "Escolhida"
+msgstr "Escolhida"
+
+#: usr/local/bin/voidbr-plasma-tweaks:878
 msgid "🖼️ Escolher…"
 msgstr "🖼️ Escolher…"
 
-#: usr/local/bin/voidbr-plasma-tweaks:665
+#: usr/local/bin/voidbr-plasma-tweaks:882
+msgid "Vale para todas as áreas de trabalho e todos os monitores."
+msgstr "Vale para todas as áreas de trabalho e todos os monitores."
+
+#: usr/local/bin/voidbr-plasma-tweaks:898
+msgid "Teclado"
+msgstr "Teclado"
+
+#: usr/local/bin/voidbr-plasma-tweaks:899
+msgid "ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela de login: troque na aba 🌐 Idioma e região."
+msgstr "ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela de login: troque na aba 🌐 Idioma e região."
+
+#: usr/local/bin/voidbr-plasma-tweaks:905
+msgid "Num Lock ligado ao entrar"
+msgstr "Num Lock ligado ao entrar"
+
+#: usr/local/bin/voidbr-plasma-tweaks:905
+msgid "Vale no próximo login."
+msgstr "Vale no próximo login."
+
+#: usr/local/bin/voidbr-plasma-tweaks:906
+msgid "Velocidade de repetição"
+msgstr "Velocidade de repetição"
+
+#: usr/local/bin/voidbr-plasma-tweaks:907
+msgid "Quantas vezes por segundo a tecla segurada se repete."
+msgstr "Quantas vezes por segundo a tecla segurada se repete."
+
+#: usr/local/bin/voidbr-plasma-tweaks:908
+msgid "Espera antes de repetir"
+msgstr "Espera antes de repetir"
+
+#: usr/local/bin/voidbr-plasma-tweaks:909
+msgid "Touchpad"
+msgstr "Touchpad"
+
+#: usr/local/bin/voidbr-plasma-tweaks:910
+msgid "Toque para clicar"
+msgstr "Toque para clicar"
+
+#: usr/local/bin/voidbr-plasma-tweaks:911 usr/local/bin/voidbr-plasma-tweaks:918
+msgid "Rolagem natural"
+msgstr "Rolagem natural"
+
+#: usr/local/bin/voidbr-plasma-tweaks:912
+msgid "O conteúdo acompanha os dedos, como no celular."
+msgstr "O conteúdo acompanha os dedos, como no celular."
+
+#: usr/local/bin/voidbr-plasma-tweaks:913
+msgid "Desligar enquanto digita"
+msgstr "Desligar enquanto digita"
+
+#: usr/local/bin/voidbr-plasma-tweaks:914
+msgid "Evita clique sem querer com a palma da mão."
+msgstr "Evita clique sem querer com a palma da mão."
+
+#: usr/local/bin/voidbr-plasma-tweaks:915 usr/local/bin/voidbr-plasma-tweaks:919
+msgid "Velocidade do ponteiro"
+msgstr "Velocidade do ponteiro"
+
+#: usr/local/bin/voidbr-plasma-tweaks:916 usr/local/bin/voidbr-plasma-tweaks:920
+msgid "0 é o padrão."
+msgstr "0 é o padrão."
+
+#: usr/local/bin/voidbr-plasma-tweaks:917
+msgid "Mouse"
+msgstr "Mouse"
+
+#: usr/local/bin/voidbr-plasma-tweaks:928
+msgid "Áreas de trabalho"
+msgstr "Áreas de trabalho"
+
+#: usr/local/bin/voidbr-plasma-tweaks:929
+msgid "Quantidade de áreas"
+msgstr "Quantidade de áreas"
+
+#: usr/local/bin/voidbr-plasma-tweaks:930
+msgid "As áreas a mais são apagadas do fim da lista; as janelas delas passam para a anterior."
+msgstr "As áreas a mais são apagadas do fim da lista; as janelas delas passam para a anterior."
+
+#: usr/local/bin/voidbr-plasma-tweaks:932
+msgid "Linhas"
+msgstr "Linhas"
+
+#: usr/local/bin/voidbr-plasma-tweaks:933
+msgid "Como as áreas ficam arrumadas no seletor e na Visão geral."
+msgstr "Como as áreas ficam arrumadas no seletor e na Visão geral."
+
+#: usr/local/bin/voidbr-plasma-tweaks:935
+msgid "Ctrl+F1…F4 vai direto para a área; Meta+W mostra todas."
+msgstr "Ctrl+F1…F4 vai direto para a área; Meta+W mostra todas."
+
+#: usr/local/bin/voidbr-plasma-tweaks:943
 msgid "Painel"
 msgstr "Painel"
 
-#: usr/local/bin/voidbr-plasma-tweaks:666
+#: usr/local/bin/voidbr-plasma-tweaks:944
 msgid "Posição"
 msgstr "Posição"
 
-#: usr/local/bin/voidbr-plasma-tweaks:667
+#: usr/local/bin/voidbr-plasma-tweaks:945
 msgid "Altura"
 msgstr "Altura"
 
-#: usr/local/bin/voidbr-plasma-tweaks:668
+#: usr/local/bin/voidbr-plasma-tweaks:946
 msgid "Painel flutuante"
 msgstr "Painel flutuante"
 
-#: usr/local/bin/voidbr-plasma-tweaks:669
+#: usr/local/bin/voidbr-plasma-tweaks:947
 msgid "o painel fica solto da borda quando não há janela maximizada"
 msgstr "o painel fica solto da borda quando não há janela maximizada"
 
-#: usr/local/bin/voidbr-plasma-tweaks:671
+#: usr/local/bin/voidbr-plasma-tweaks:949
 msgid "Esconder"
 msgstr "Esconder"
 
-#: usr/local/bin/voidbr-plasma-tweaks:675
+#: usr/local/bin/voidbr-plasma-tweaks:953
 msgid "Barra de título"
 msgstr "Barra de título"
 
-#: usr/local/bin/voidbr-plasma-tweaks:676
+#: usr/local/bin/voidbr-plasma-tweaks:954
 msgid "Botões"
 msgstr "Botões"
 
-#: usr/local/bin/voidbr-plasma-tweaks:677
+#: usr/local/bin/voidbr-plasma-tweaks:955
 msgid "Efeitos"
 msgstr "Efeitos"
 
-#: usr/local/bin/voidbr-plasma-tweaks:678
+#: usr/local/bin/voidbr-plasma-tweaks:956
 msgid "Desfoque atrás de painéis e menus"
 msgstr "Desfoque atrás de painéis e menus"
 
-#: usr/local/bin/voidbr-plasma-tweaks:679
+#: usr/local/bin/voidbr-plasma-tweaks:957
 msgid "Animações"
 msgstr "Animações"
 
-#: usr/local/bin/voidbr-plasma-tweaks:691
+#: usr/local/bin/voidbr-plasma-tweaks:970
 msgid "— o atual —"
 msgstr "— o atual —"
 
-#: usr/local/bin/voidbr-plasma-tweaks:725
+#: usr/local/bin/voidbr-plasma-tweaks:1004
+#, python-format
+msgid "Sem %s encontrado agora (fora do Plasma, ou não está conectado)."
+msgstr "Sem %s encontrado agora (fora do Plasma, ou não está conectado)."
+
+#: usr/local/bin/voidbr-plasma-tweaks:1040
 msgid "✔ Configurações atuais carregadas."
 msgstr "✔ Configurações atuais carregadas."
 
-#: usr/local/bin/voidbr-plasma-tweaks:734
+#: usr/local/bin/voidbr-plasma-tweaks:1057
 msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
 msgstr "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
 
-#: usr/local/bin/voidbr-plasma-tweaks:737
+#: usr/local/bin/voidbr-plasma-tweaks:1060
 msgid "Carregar o padrão do Plasma?"
 msgstr "Carregar o padrão do Plasma?"
 
-#: usr/local/bin/voidbr-plasma-tweaks:738
+#: usr/local/bin/voidbr-plasma-tweaks:1061
 msgid ""
 "Estilo Breeze claro, ícones Breeze, cor de destaque do esquema, painel embaixo, botões e animações de fábrica.\n"
 "\n"
@@ -314,46 +459,53 @@ msgstr ""
 "\n"
 "Nada é gravado até você clicar em ✅ Aplicar. O papel de parede não muda."
 
-#: usr/local/bin/voidbr-plasma-tweaks:742
+#: usr/local/bin/voidbr-plasma-tweaks:1065
 msgid "Cancelar"
 msgstr "Cancelar"
 
-#: usr/local/bin/voidbr-plasma-tweaks:742
+#: usr/local/bin/voidbr-plasma-tweaks:1065
 msgid "Carregar"
 msgstr "Carregar"
 
-#: usr/local/bin/voidbr-plasma-tweaks:750
+#: usr/local/bin/voidbr-plasma-tweaks:1074
 msgid "🔵 Valores padrão do Plasma carregados. Clique em ✅ Aplicar."
 msgstr "🔵 Valores padrão do Plasma carregados. Clique em ✅ Aplicar."
 
-#: usr/local/bin/voidbr-plasma-tweaks:766
+#: usr/local/bin/voidbr-plasma-tweaks:1098
 #, python-format
 msgid " — o resto foi aplicado: %s."
 msgstr " — o resto foi aplicado: %s."
 
-#: usr/local/bin/voidbr-plasma-tweaks:768
+#: usr/local/bin/voidbr-plasma-tweaks:1100
 #, python-format
 msgid "✅ Aplicado: %s."
 msgstr "✅ Aplicado: %s."
 
-#: usr/local/bin/voidbr-plasma-tweaks:770
+#: usr/local/bin/voidbr-plasma-tweaks:1102
 msgid "ℹ️ Nada mudou."
 msgstr "ℹ️ Nada mudou."
 
-#: usr/local/bin/voidbr-plasma-tweaks:774
+#: usr/local/bin/voidbr-plasma-tweaks:1106
 msgid "Imagens"
 msgstr "Imagens"
 
-#: usr/local/bin/voidbr-plasma-tweaks:827
+#: usr/local/bin/voidbr-plasma-tweaks:1161
+#, python-format
+msgid "⚠️ Não foi possível abrir: %s"
+msgstr "⚠️ Não foi possível abrir: %s"
+
+#: usr/local/bin/voidbr-plasma-tweaks:1167
 msgid ""
 "Ajustes do VoidBR no Plasma:\n"
 "aparência, painel, janelas,\n"
+"papel de parede, teclado, áreas de trabalho,\n"
 "idioma e tela de login."
 msgstr ""
 "Ajustes do VoidBR no Plasma:\n"
 "aparência, painel, janelas,\n"
+"papel de parede, teclado, áreas de trabalho,\n"
 "idioma e tela de login."
 
-#: usr/local/bin/voidbr-plasma-tweaks:856
-msgid "Uso: voidbr-plasma-tweaks [--aba aparencia|painel|janelas|regiao|login]"
-msgstr "Uso: voidbr-plasma-tweaks [--aba aparencia|painel|janelas|regiao|login]"
+#: usr/local/bin/voidbr-plasma-tweaks:1196
+msgid "Uso: voidbr-plasma-tweaks [--aba aparencia|painel|janelas|papel|teclado|areas|regiao|login]"
+msgstr "Uso: voidbr-plasma-tweaks [--aba aparencia|painel|janelas|papel|teclado|areas|regiao|login]"

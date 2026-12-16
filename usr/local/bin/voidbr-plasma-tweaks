@@ -3,7 +3,7 @@
 #
 #   voidbr-plasma-tweaks
 #   Created: dom 13 dez 2026 15:55:00 -04
-#   Altered: ter 15 dez 2026 12:54:18 -04
+#   Altered: qua 16 dez 2026 00:04:20 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -28,6 +28,12 @@
 #     gravar; ao sair do modo Usuário, a configuração dele é guardada).
 #   - v1.2 (2026-12-15): Botão "🗂️ Perfis" (voidbr_modo_ui): salvar/carregar
 #     perfis da configuração e restaurar backups.
+#   - v2.0 (2026-12-16): As mesmas abas dos outros voidbr-*-tweaks: o papel de
+#     parede ganha aba própria (🖼️ Papel de parede, com as imagens do VoidBR),
+#     e entram ⌨️ Teclado, mouse e touchpad (Num Lock, repetição, toque para
+#     clicar, rolagem natural, desligar enquanto digita e velocidade, pelos
+#     dispositivos do KWin) e 🗂️ Áreas de trabalho (quantidade e linhas, pelo
+#     gerenciador de áreas do KWin). Menu: "⚙️ Configurações do sistema".
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -81,7 +87,7 @@ gettext.bindtextdomain("voidbr-plasma-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-plasma-tweaks")
 _ = gettext.gettext
 
-VERSAO = "1.2"
+VERSAO = "2.0"
 APP_ID = "org.voidbr.PlasmaTweaks"
 MODULOS = "/usr/lib/voidbr"
 
@@ -91,6 +97,9 @@ PREFS_APP = os.path.join(CONFIG, "voidbr", "plasma-tweaks.json")
 ESCALA_MIN, ESCALA_MAX = 0.7, 2.0
 
 PAPEL_VOIDBR = "/usr/share/backgrounds/voidbr/voidbr-wallpaper.avif"
+PAPEL_PASTAS = ["/usr/share/backgrounds/voidbr", os.path.join(HOME, ".local/share/backgrounds"),
+                os.path.join(HOME, ".local/share/wallpapers")]
+PAPEL_EXT = (".avif", ".jpg", ".jpeg", ".png", ".webp", ".jxl", ".svg")
 APPLETSRC = "plasma-org.kde.plasma.desktop-appletsrc"
 
 ESTILOS = [("org.kde.breezedark.desktop", _("🌙 Breeze escuro")),
@@ -280,6 +289,148 @@ def estilos_instalados():
             if any(os.path.isdir(os.path.join(d, p)) for d in pastas)] or list(ESTILOS)
 
 
+def papeis():
+    lista, vistos = [], set()
+    for pasta in PAPEL_PASTAS:
+        for arq in sorted(glob.glob(os.path.join(pasta, "*")), key=str.lower):
+            if not arq.lower().endswith(PAPEL_EXT) or os.path.islink(arq):
+                continue
+            real = os.path.realpath(arq)
+            if real in vistos:
+                continue
+            vistos.add(real)
+            nome = os.path.splitext(os.path.basename(arq))[0].replace("_", " ").replace("-", " ")
+            lista.append((real, nome))
+    return lista
+
+
+# ---------------------------------------------------------------------------
+#   D-Bus: propriedades (KWin)
+# ---------------------------------------------------------------------------
+
+def _prop_ler(destino, caminho, interface, nome):
+    try:
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        res = bus.call_sync(destino, caminho, "org.freedesktop.DBus.Properties", "Get",
+                            GLib.Variant("(ss)", (interface, nome)), None,
+                            Gio.DBusCallFlags.NONE, 5000, None)
+        return res.unpack()[0]
+    except GLib.Error:
+        return None
+
+
+def _prop_gravar(destino, caminho, interface, nome, variante):
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+    bus.call_sync(destino, caminho, "org.freedesktop.DBus.Properties", "Set",
+                  GLib.Variant("(ssv)", (interface, nome, variante)), None,
+                  Gio.DBusCallFlags.NONE, 5000, None)
+
+
+# ---------------------------------------------------------------------------
+#   áreas de trabalho (gerenciador de áreas do KWin; fora do Plasma, o kwinrc)
+# ---------------------------------------------------------------------------
+
+VDM = ("org.kde.KWin", "/VirtualDesktopManager", "org.kde.KWin.VirtualDesktopManager")
+
+
+def areas_ler():
+    num = _prop_ler(*VDM, "count")
+    linhas = _prop_ler(*VDM, "rows")
+    if num is None:  # fora do Plasma: o que está gravado
+        num = kler("kwinrc", ["Desktops"], "Number", "1")
+        linhas = kler("kwinrc", ["Desktops"], "Rows", "1")
+    try:
+        return max(1, min(10, int(num))), max(1, min(2, int(linhas or 1)))
+    except (TypeError, ValueError):
+        return 1, 1
+
+
+def areas_gravar(num, linhas):
+    """Cria ou apaga áreas no fim da lista (as janelas das apagadas vão para a anterior,
+    como no KDE). Fora do Plasma, grava o kwinrc (vale no próximo login)."""
+    atual = _prop_ler(*VDM, "count")
+    if atual is None:
+        kgravar("kwinrc", ["Desktops"], "Number", num)
+        kgravar("kwinrc", ["Desktops"], "Rows", linhas)
+        return
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+    while atual < num:
+        bus.call_sync(VDM[0], VDM[1], VDM[2], "createDesktop",
+                      GLib.Variant("(us)", (atual, "")), None, Gio.DBusCallFlags.NONE, 5000, None)
+        atual += 1
+    while atual > num:
+        areas = _prop_ler(*VDM, "desktops") or []
+        if not areas:
+            break
+        ultimo = sorted(areas, key=lambda a: a[0])[-1]
+        bus.call_sync(VDM[0], VDM[1], VDM[2], "removeDesktop",
+                      GLib.Variant("(s)", (ultimo[1],)), None, Gio.DBusCallFlags.NONE, 5000, None)
+        atual -= 1
+    _prop_gravar(*VDM, "rows", GLib.Variant("u", int(linhas)))
+
+
+# ---------------------------------------------------------------------------
+#   teclado (kcminputrc) e mouse/touchpad (dispositivos do KWin)
+# ---------------------------------------------------------------------------
+
+IDM = ("org.kde.KWin", "/org/kde/KWin/InputDevice", "org.kde.KWin.InputDeviceManager")
+IDEV = "org.kde.KWin.InputDevice"
+
+
+def dispositivos(tipo):
+    """Caminhos D-Bus dos touchpads ("touchpad") ou mouses ("pointer", sem os touchpads)."""
+    nomes = _prop_ler(*IDM, "devicesSysNames") or []
+    saida = []
+    for n in nomes:
+        caminho = f"/org/kde/KWin/InputDevice/{n}"
+        tp = _prop_ler("org.kde.KWin", caminho, IDEV, "touchpad")
+        if tipo == "touchpad" and tp:
+            saida.append(caminho)
+        elif tipo == "pointer" and not tp and _prop_ler("org.kde.KWin", caminho, IDEV, "pointer"):
+            saida.append(caminho)
+    return saida
+
+
+def disp_ler(caminhos, prop, padrao):
+    for c in caminhos:
+        v = _prop_ler("org.kde.KWin", c, IDEV, prop)
+        if v is not None:
+            return v
+    return padrao
+
+
+def disp_gravar(caminhos, prop, variante):
+    """O KWin aplica na hora e guarda no kcminputrc ([Libinput][fabricante][produto][nome])."""
+    erros = []
+    for c in caminhos:
+        try:
+            _prop_gravar("org.kde.KWin", c, IDEV, prop, variante)
+        except GLib.Error as e:
+            erros.append(e.message)
+    if caminhos and len(erros) == len(caminhos):
+        raise RuntimeError(erros[0])
+
+
+def entrada_ler():
+    tps, ms = dispositivos("touchpad"), dispositivos("pointer")
+    try:
+        rep = float(kler("kcminputrc", ["Keyboard"], "RepeatRate", "25"))
+        atraso = int(float(kler("kcminputrc", ["Keyboard"], "RepeatDelay", "600")))
+    except ValueError:
+        rep, atraso = 25.0, 600
+    return {
+        "numlock": kler("kcminputrc", ["Keyboard"], "NumLock", "2") == "0",
+        "repeticao": int(round(rep)), "atraso": atraso,
+        "toque": bool(disp_ler(tps, "tapToClick", True)),
+        "natural": bool(disp_ler(tps, "naturalScroll", False)),
+        "digitando": bool(disp_ler(tps, "disableWhileTyping", True)),
+        "velocidade": round(float(disp_ler(tps, "pointerAcceleration", 0.0)), 1),
+        "natural_mouse": bool(disp_ler(ms, "naturalScroll", False)),
+        "velocidade_mouse": round(float(disp_ler(ms, "pointerAcceleration", 0.0)), 1),
+        "_tem_touchpad": bool(tps), "_tem_mouse": bool(ms),
+    }
+
+
 # ---------------------------------------------------------------------------
 #   painel (script do plasmashell)
 # ---------------------------------------------------------------------------
@@ -334,7 +485,10 @@ def _botoes_atuais():
 def valores_atuais():
     painel = painel_ler() or {"posicao": "bottom", "altura": 44, "flutuante": True,
                               "esconder": "none"}
+    areas, linhas = areas_ler()
     return {
+        **entrada_ler(),
+        "areas_num": areas, "areas_linhas": linhas,
         "estilo": kler("kdeglobals", ["KDE"], "LookAndFeelPackage",
                        "org.kde.breeze.desktop"),
         "icones": kler("kdeglobals", ["Icons"], "Theme", "breeze"),
@@ -352,12 +506,18 @@ def _icones_voidbr():
     return "Papirus-Dark" if "Papirus-Dark" in nomes else "breeze-dark"
 
 
+# teclado, áreas: o mesmo no VoidBR e no KDE de fábrica. Mouse e touchpad não entram
+# nos padrões: o de fábrica é de cada aparelho (fica como está).
+PADRAO_ENTRADA = {"numlock": False, "repeticao": 25, "atraso": 600,
+                  "areas_num": 1, "areas_linhas": 1}
+
+
 def valores_voidbr():
     """Padrão VoidBR: o skel do voidbr-plasma-config."""
     return {"estilo": "org.kde.breezedark.desktop", "icones": _icones_voidbr(),
             "destaque": "233,100,58", "papel": PAPEL_VOIDBR,
             "posicao": "bottom", "altura": 44, "flutuante": True, "esconder": "none",
-            "botoes": "MS|HIAX", "desfoque": True, "animacoes": "2"}
+            "botoes": "MS|HIAX", "desfoque": True, "animacoes": "2", **PADRAO_ENTRADA}
 
 
 def valores_plasma():
@@ -365,7 +525,7 @@ def valores_plasma():
     return {"estilo": "org.kde.breeze.desktop", "icones": "breeze", "destaque": "",
             "papel": None,
             "posicao": "bottom", "altura": 44, "flutuante": True, "esconder": "none",
-            "botoes": "MS|HIAX", "desfoque": True, "animacoes": "1"}
+            "botoes": "MS|HIAX", "desfoque": True, "animacoes": "1", **PADRAO_ENTRADA}
 
 
 def aplicar(v, antes):
@@ -435,6 +595,34 @@ def aplicar(v, antes):
         tentar(_("animações"), lambda: kgravar("kdeglobals", ["KDE"],
                                                "AnimationDurationFactor", v["animacoes"]))
         kwin = True
+    if mudou("areas_num", "areas_linhas"):
+        tentar(_("áreas de trabalho"), lambda: areas_gravar(v["areas_num"], v["areas_linhas"]))
+    if mudou("numlock", "repeticao", "atraso"):
+        def teclado():
+            kgravar("kcminputrc", ["Keyboard"], "NumLock", "0" if v["numlock"] else "2")
+            kgravar("kcminputrc", ["Keyboard"], "RepeatRate", v["repeticao"])
+            kgravar("kcminputrc", ["Keyboard"], "RepeatDelay", v["atraso"])
+            kgravar("kcminputrc", ["Keyboard"], "KeyRepeat", "repeat")
+        tentar(_("teclado"), teclado)
+    if mudou("toque", "natural", "digitando", "velocidade"):
+        def touchpad():
+            tps = dispositivos("touchpad")
+            if not tps:
+                raise RuntimeError(_("nenhum touchpad encontrado (o Plasma precisa estar aberto)"))
+            disp_gravar(tps, "tapToClick", GLib.Variant("b", v["toque"]))
+            disp_gravar(tps, "naturalScroll", GLib.Variant("b", v["natural"]))
+            disp_gravar(tps, "disableWhileTyping", GLib.Variant("b", v["digitando"]))
+            disp_gravar(tps, "pointerAcceleration", GLib.Variant("d", float(v["velocidade"])))
+        tentar(_("touchpad"), touchpad)
+    if mudou("natural_mouse", "velocidade_mouse"):
+        def mouse():
+            ms = dispositivos("pointer")
+            if not ms:
+                raise RuntimeError(_("nenhum mouse encontrado (o Plasma precisa estar aberto)"))
+            disp_gravar(ms, "naturalScroll", GLib.Variant("b", v["natural_mouse"]))
+            disp_gravar(ms, "pointerAcceleration",
+                        GLib.Variant("d", float(v["velocidade_mouse"])))
+        tentar(_("mouse"), mouse)
     if kwin:
         kwin_recarregar()
     return feito, erros
@@ -485,11 +673,13 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         cab.pack_start(fonte)
 
         menu = Gio.Menu()
+        menu.append(_("⚙️ Configurações do sistema"), "win.sistema")
         menu.append(_("ℹ️ Sobre / Créditos"), "win.sobre")
         bmenu = Gtk.MenuButton(icon_name="open-menu-symbolic")
         bmenu.set_menu_model(menu)
         cab.pack_end(bmenu)
         for nome, cb in (("sobre", self.ao_clicar_sobre),
+                         ("sistema", self.ao_clicar_sistema),
                          ("fonte_mais", lambda *_a: self.mudar_fonte(1)),
                          ("fonte_menos", lambda *_a: self.mudar_fonte(-1)),
                          ("fonte_normal", lambda *_a: self.mudar_fonte(0))):
@@ -511,7 +701,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         titulo = Gtk.Label(label="🛠️ VoidBR Plasma Tweaks", xalign=0)
         titulo.add_css_class("titulo-app")
         caixa.append(titulo)
-        sub = Gtk.Label(label=_("Aparência, painel, janelas, idioma e tela de login"), xalign=0)
+        sub = Gtk.Label(label=_("Aparência, painel, janelas, papel de parede, teclado, áreas de "
+                                "trabalho, idioma e tela de login"), xalign=0, wrap=True)
         sub.add_css_class("subtitulo")
         caixa.append(sub)
 
@@ -521,7 +712,11 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.indice_aba = {}
         for chave, rotulo, fabrica in (("aparencia", _("🎨 Aparência"), self._aba_aparencia),
                                        ("painel", _("📊 Painel"), self._aba_painel),
-                                       ("janelas", _("🪟 Janelas"), self._aba_janelas)):
+                                       ("janelas", _("🪟 Janelas"), self._aba_janelas),
+                                       ("papel", _("🖼️ Papel de parede"), self._aba_papel),
+                                       ("teclado", _("⌨️ Teclado, mouse e touchpad"),
+                                        self._aba_teclado),
+                                       ("areas", _("🗂️ Áreas de trabalho"), self._aba_areas)):
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
             rolagem.set_child(fabrica())
             self.indice_aba[chave] = self.abas.append_page(rolagem, Gtk.Label(label=rotulo))
@@ -668,14 +863,79 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.op_icones = temas_icones() or [("breeze", "breeze")]
         self.w_icones = self._lista(g, _("Ícones"), self.op_icones)
         self.w_destaque = self._lista(g, _("Cor de destaque"), DESTAQUES)
-        self._secao(g, _("Papel de parede"))
-        self._rotulo(g, _("Imagem"))
+        return g
+
+    def _aba_papel(self):
+        g = self._grade(_("Papel de parede"))
+        self.op_papel = papeis()
+        self.w_papel = self._lista(g, _("Imagem"), self.op_papel,
+                                   _("Imagens do voidbr-wallpapers e de ~/.local/share/backgrounds."))
+        self.w_papel.connect("notify::selected", self._ao_escolher_lista)
+        self._rotulo(g, _("Escolhida"))
         self.l_papel = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.MIDDLE,
                                  max_width_chars=28)
         g.attach(self.l_papel, 1, g._linha, 1, 1)
         b = Gtk.Button(label=_("🖼️ Escolher…"))
         b.connect("clicked", self.ao_escolher_papel)
         g.attach(b, 2, g._linha, 1, 1)
+        g._linha += 1
+        aviso = Gtk.Label(label=_("Vale para todas as áreas de trabalho e todos os monitores."),
+                          xalign=0, wrap=True)
+        aviso.add_css_class("aviso")
+        g.attach(aviso, 0, g._linha, 3, 1)
+        g._linha += 1
+        return g
+
+    def _ao_escolher_lista(self, *_args):
+        if getattr(self, "_mostrando", False):
+            return
+        p = self._valor_dd(self.w_papel)
+        if p:
+            self.papel = p
+            self.l_papel.set_text(os.path.basename(p))
+
+    def _aba_teclado(self):
+        g = self._grade(_("Teclado"))
+        aviso = Gtk.Label(label=_("ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e "
+                                  "da tela de login: troque na aba 🌐 Idioma e região."),
+                          xalign=0, wrap=True)
+        aviso.add_css_class("aviso")
+        g.attach(aviso, 0, g._linha, 3, 1)
+        g._linha += 1
+        self.w_numlock = self._chave(g, _("Num Lock ligado ao entrar"), _("Vale no próximo login."))
+        self.w_repeticao = self._escala(g, _("Velocidade de repetição"), 10, 60, "/s",
+                                        _("Quantas vezes por segundo a tecla segurada se repete."))
+        self.w_atraso = self._escala(g, _("Espera antes de repetir"), 150, 1000, " ms")
+        self._secao(g, _("Touchpad"))
+        self.w_toque = self._chave(g, _("Toque para clicar"))
+        self.w_natural = self._chave(g, _("Rolagem natural"),
+                                     _("O conteúdo acompanha os dedos, como no celular."))
+        self.w_digitando = self._chave(g, _("Desligar enquanto digita"),
+                                       _("Evita clique sem querer com a palma da mão."))
+        self.w_velocidade = self._escala(g, _("Velocidade do ponteiro"), -10, 10, "",
+                                         _("0 é o padrão."))
+        self._secao(g, _("Mouse"))
+        self.w_natural_mouse = self._chave(g, _("Rolagem natural"))
+        self.w_velocidade_mouse = self._escala(g, _("Velocidade do ponteiro"), -10, 10, "",
+                                               _("0 é o padrão."))
+        self.l_entrada = Gtk.Label(xalign=0, wrap=True)
+        self.l_entrada.add_css_class("dica")
+        g.attach(self.l_entrada, 0, g._linha, 3, 1)
+        g._linha += 1
+        return g
+
+    def _aba_areas(self):
+        g = self._grade(_("Áreas de trabalho"))
+        self.w_areas_num = self._escala(g, _("Quantidade de áreas"), 1, 10, "",
+                                        _("As áreas a mais são apagadas do fim da lista; as "
+                                          "janelas delas passam para a anterior."))
+        self.w_areas_linhas = self._escala(g, _("Linhas"), 1, 2, "",
+                                           _("Como as áreas ficam arrumadas no seletor e na "
+                                             "Visão geral."))
+        aviso = Gtk.Label(label=_("Ctrl+F1…F4 vai direto para a área; Meta+W mostra todas."),
+                          xalign=0, wrap=True)
+        aviso.add_css_class("aviso")
+        g.attach(aviso, 0, g._linha, 3, 1)
         g._linha += 1
         return g
 
@@ -700,6 +960,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
     # ----- valores na tela -----
 
     def mostrar(self, v):
+        self._mostrando = True
         _escolha(self.w_estilo, self.w_estilo._opcoes, v["estilo"])
         _escolha(self.w_icones, self.op_icones, v["icones"])
         _escolha(self.w_destaque, DESTAQUES, v["destaque"] or "")
@@ -707,6 +968,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             self.papel = v["papel"]
         self.l_papel.set_text(os.path.basename(self.papel) if self.papel
                               else _("— o atual —"))
+        _escolha(self.w_papel, self.op_papel, os.path.realpath(self.papel) if self.papel else "")
         _escolha(self.w_posicao, POSICOES, v["posicao"])
         self.w_altura.set_value(v["altura"])
         self.w_flutuante.set_active(v["flutuante"])
@@ -719,6 +981,29 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         except (StopIteration, ValueError):
             anim = "1"
         _escolha(self.w_animacoes, ANIMACOES, anim)
+        for k, w in (("numlock", self.w_numlock), ("toque", self.w_toque),
+                     ("natural", self.w_natural), ("digitando", self.w_digitando),
+                     ("natural_mouse", self.w_natural_mouse)):
+            if k in v:
+                w.set_active(v[k])
+        for k, w, fator in (("repeticao", self.w_repeticao, 1), ("atraso", self.w_atraso, 1),
+                            ("velocidade", self.w_velocidade, 10),
+                            ("velocidade_mouse", self.w_velocidade_mouse, 10),
+                            ("areas_num", self.w_areas_num, 1),
+                            ("areas_linhas", self.w_areas_linhas, 1)):
+            if k in v:
+                w.set_value(round(v[k] * fator))
+        if "_tem_touchpad" in v:
+            self.tem = (v["_tem_touchpad"], v["_tem_mouse"])
+        tp, ms = getattr(self, "tem", (True, True))
+        for w in (self.w_toque, self.w_natural, self.w_digitando, self.w_velocidade):
+            w.set_sensitive(tp)
+        for w in (self.w_natural_mouse, self.w_velocidade_mouse):
+            w.set_sensitive(ms)
+        faltam = [n for n, tem in ((_("touchpad"), tp), (_("mouse"), ms)) if not tem]
+        self.l_entrada.set_text(_("Sem %s encontrado agora (fora do Plasma, ou não está "
+                                  "conectado).") % " / ".join(faltam) if faltam else "")
+        self._mostrando = False
 
     def coletar(self):
         return {
@@ -733,6 +1018,17 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             "botoes": self._valor_dd(self.w_botoes),
             "desfoque": self.w_desfoque.get_active(),
             "animacoes": self._valor_dd(self.w_animacoes),
+            "numlock": self.w_numlock.get_active(),
+            "repeticao": int(self.w_repeticao.get_value()),
+            "atraso": int(self.w_atraso.get_value()),
+            "toque": self.w_toque.get_active(),
+            "natural": self.w_natural.get_active(),
+            "digitando": self.w_digitando.get_active(),
+            "velocidade": round(self.w_velocidade.get_value() / 10, 1),
+            "natural_mouse": self.w_natural_mouse.get_active(),
+            "velocidade_mouse": round(self.w_velocidade_mouse.get_value() / 10, 1),
+            "areas_num": int(self.w_areas_num.get_value()),
+            "areas_linhas": int(self.w_areas_linhas.get_value()),
         }
 
     def recarregar(self):
@@ -856,12 +1152,20 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         except OSError:
             pass
 
+    def ao_clicar_sistema(self, *_args):
+        try:
+            subprocess.Popen(["systemsettings"], stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                             start_new_session=True)
+        except OSError:
+            self.status(_("⚠️ Não foi possível abrir: %s") % "systemsettings")
+
     def ao_clicar_sobre(self, *_args):
         sobre = Gtk.AboutDialog(transient_for=self, modal=True)
         sobre.set_program_name("VoidBR Plasma Tweaks")
         sobre.set_version(VERSAO)
         sobre.set_comments(_("Ajustes do VoidBR no Plasma:\naparência, painel, janelas,\n"
-                             "idioma e tela de login."))
+                             "papel de parede, teclado, áreas de trabalho,\nidioma e tela de login."))
         sobre.set_authors(["Vilmar Catafesta <vcatafesta@gmail.com>"])
         sobre.set_copyright("© 2026 Vilmar Catafesta")
         sobre.set_website("https://voidbr.org")
@@ -889,7 +1193,7 @@ def main():
         print(f"voidbr-plasma-tweaks {VERSAO}")
         return 0
     if "--help" in args or "-h" in args:
-        print(_("Uso: voidbr-plasma-tweaks [--aba aparencia|painel|janelas|regiao|login]"))
+        print(_("Uso: voidbr-plasma-tweaks [--aba aparencia|painel|janelas|papel|teclado|areas|regiao|login]"))
         return 0
     aba = None
     if "--aba" in args:
