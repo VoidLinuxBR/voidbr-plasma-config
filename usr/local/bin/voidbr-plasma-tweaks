@@ -3,7 +3,7 @@
 #
 #   voidbr-plasma-tweaks
 #   Created: dom 13 dez 2026 15:55:00 -04
-#   Altered: qua 16 dez 2026 00:04:20 -04
+#   Altered: qua 16 dez 2026 00:28:54 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -34,6 +34,8 @@
 #     clicar, rolagem natural, desligar enquanto digita e velocidade, pelos
 #     dispositivos do KWin) e 🗂️ Áreas de trabalho (quantidade e linhas, pelo
 #     gerenciador de áreas do KWin). Menu: "⚙️ Configurações do sistema".
+#   - v2.0.1 (2026-12-16): Os números ao lado das barras de ajuste aparecem desde o início
+#     (antes, um ajuste que começava no mínimo ficava sem o número).
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -87,7 +89,7 @@ gettext.bindtextdomain("voidbr-plasma-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-plasma-tweaks")
 _ = gettext.gettext
 
-VERSAO = "2.0"
+VERSAO = "2.0.1"
 APP_ID = "org.voidbr.PlasmaTweaks"
 MODULOS = "/usr/lib/voidbr"
 
@@ -843,6 +845,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         esc.set_draw_value(False)
         val = Gtk.Label(xalign=1, width_chars=6)
         esc.connect("value-changed", lambda e: val.set_text(f"{int(e.get_value())}{sufixo}"))
+        # o rótulo já nasce com o valor: no mínimo, set_value() não dispara o sinal
+        val.set_text(f"{int(esc.get_value())}{sufixo}")
         g.attach(esc, 1, g._linha, 1, 1)
         g.attach(val, 2, g._linha, 1, 1)
         self._avanca(g, dica)
